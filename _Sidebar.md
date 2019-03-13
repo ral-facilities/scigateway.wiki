@@ -10,7 +10,7 @@
   * Styleguide
   * Performance
 * Developing a plugin
-  * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Plugins/Creating-a-new-plugin-app)
+  * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
 * Deployment
   * Deploying the root app
   * Deploying plugins
