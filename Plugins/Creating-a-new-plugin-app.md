@@ -46,3 +46,13 @@ then update `package.json` with the following sections
     }
   },
 ```
+### Running code analysis from npm scripts
+Add a new line to the `scripts` section of `package.json`:
+```
+"scripts": {
+    "lint:js": "eslint --ext=tsx --ext=js --ext=jsx --fix ./src",
+```
+then to run the linting from the console use
+```
+npm run lint:js
+```
