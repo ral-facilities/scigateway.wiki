@@ -4,7 +4,7 @@ To develop the DAaaS frontend you will need the following tools:
 - NPM (comes with the node.js installation - 6.4.1 bundled with node 10.15.3)
 - An IDE for developing with JavaScript (VS Code is a good cross-platform suggestion)
 
-Installation instructions are available on the sites for each tool and depend on your operating system.
+Installation instructions are available on the sites for each tool and depend on your operating system, e.g. node can be installed as an msi on a windows machine
 
 ## Starting development
 First of all you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
