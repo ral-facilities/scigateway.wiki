@@ -56,29 +56,3 @@ then to run the linting from the console use
 ```
 npm run lint:js
 ```
-
-## Adding unit testing
-Create React App adds Jest unit tests by default and these are a good starting point. As well as these we want to add Enzyme to be able to do snapshot testing:
-```
-npm install --save-dev enzyme enzyme-adapter-react-16 enzyme-to-json
-```
-We should then update the `test` script in `package.json` to also run coverage
-```
-"test": "react-scripts test --env=jsdom --coverage",
-"test:watch": "react-scripts test --env=jsdom --watch",
-```
-Then add a new `jest` section to `package.json` to exclude top level untestable files as well as configuring enzyme as the serialiser:
-```
-"jest": {
-  "snapshotSerializers": [
-    "enzyme-to-json/serializer"
-  ],
-  "collectCoverageFrom": [
-    "src/**/*.{tsx,js,jsx}",
-    "!src/index.tsx",
-    "!src/serviceWorker.ts",
-    "!src/setupTests.js"
-  ]
-},
-```
-Finally, add a `src/setupTests.js` file that is automatically picked up by CRA and configures Enzyme when running the tests, the contents of which can be found [here](https://github.com/ral-facilities/daaas-frontend/blob/master/src/setupTests.js)
