@@ -11,7 +11,7 @@
   * Performance
 * Developing a plugin
   * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
-  * Code Analysis
+  * [Adding code analysis to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-code-analysis-to-a-plugin)
   * [Adding testing to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-testing-to-a-plugin)
 * Deployment
   * Deploying the root app
