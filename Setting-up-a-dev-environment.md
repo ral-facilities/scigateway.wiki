@@ -26,3 +26,5 @@ npm start
 - `npm test` - run the tests and calculate the coverage
 - `npm run test:watch` - run the tests and watch for changes in order to run the tests again
 - `npm run lint:js` - lint (and fix as much as possible) the typescript/javascript code
+- `npm run e2e` - run the end-to-end tests in a headless mode (useful for CI systems)
+- `npm run e2e:interactive` - run the end-to-end tests interactively (useful for debugging e2e tests)
