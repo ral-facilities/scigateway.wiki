@@ -19,3 +19,10 @@ The site can then be started in development mode using
 ```
 npm start
 ```
+
+## Common commands
+`npm start` - start the development server that does hot reloading
+`npm run build` - build the final bundled javascript
+`npm test` - run the tests and calculate the coverage
+`npm run test:watch` - run the tests and watch for changes in order to run the tests again
+`npm run lint:js` - lint (and fix as much as possible) the typescript/javascript code
