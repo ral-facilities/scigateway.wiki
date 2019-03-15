@@ -13,6 +13,7 @@
   * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
   * [Adding code analysis to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-code-analysis-to-a-plugin)
   * [Adding testing to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-testing-to-a-plugin)
+  * [Adding Redux to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-Redux-to-a-plugin)
 * Deployment
   * Deploying the root app
   * Deploying plugins
