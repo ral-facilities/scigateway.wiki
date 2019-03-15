@@ -24,6 +24,8 @@ Then add a new `jest` section to `package.json` to exclude top level untestable 
 ```
 Finally, add a `src/setupTests.js` file that is automatically picked up by CRA and configures Enzyme when running the tests, the contents of which can be found [here](https://github.com/ral-facilities/daaas-frontend/blob/master/src/setupTests.js)
 
+As well as conventional javascript tests there are also snapshot tests for the components; there is a good explanation here (https://jestjs.io/docs/en/snapshot-testing). These allow unit level testing of the UI without the burden of maintaining the output html ourselves. Snapshots should be checked in as these are what the tests run against.
+
 ## Adding end-to-end testing
 Install Cypress (https://www.cypress.io/)
 ```
