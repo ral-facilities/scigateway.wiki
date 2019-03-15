@@ -29,3 +29,11 @@ const reducer = (state, action) => {
 It is important that the action does not contain a direct string for the type, instead it should be referenced from a constant. This then enables IDEs to search for all usages and it will immediately highlight the reducers that the action is handled in.
 
 Another way of linking the UI components to the actions and reducers is by the naming convention, in general a login component will have a matching set of actions and a reducer; for example, the login component has actions in login.actions.js and a reducer in login.reducer.js.
+
+## Middleware
+
+The one extra complexity behind the one-way data flow is the introduction of middleware. It's possible to add middleware to redux that intercepts an action and can do something with it before passing it on.
+
+[[/images/middleware.png]]
+
+The most common use-case for this is if you have asynchronous actions (e.g. talking to an API server) - this is what the `redux-thunk` middleware is for.
