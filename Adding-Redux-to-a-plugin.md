@@ -96,3 +96,21 @@ const mapDispatchToProps = dispatch => ({
 })
 ```
 and then it's added to the component with `connect(mapStateToProps, mapDispatchToProps)`, from buttons you can then hook up `onClick={props.clickHandler}`.
+
+### Stitching it all together
+The previous steps provide all the parts, the final stage is to hook it all together in `index.tsx`:
+```
+const middleware = [thunk];
+const store = createStore(
+  AppReducer,
+  applyMiddleware(...middleware)
+);
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);
+```
+where an actual store is created and passed to a `Provider`.
