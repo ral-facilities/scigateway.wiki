@@ -38,3 +38,61 @@ export const daaasNotification = (
 });
 ```
 The key here is that any action should be of the format `{ type: {{some string}}, payload: {{some object}} }`, following this convention will allow the `redux-logger` library to output actions to the console as well as making it easier for the redux dev tools to integrate with your actions.
+
+### Reducers
+Create a folder inside `state` called `reducers` and add reducers there. Typically a reducer takes the form:
+```
+function reducer(state = initialState, action) {
+  switch (action.type):
+    case 'TYPE1':
+      return {{update the state somehow}}
+
+    default:
+      return state
+}
+```
+where the default case is important because an action is sent to every reducer and it is up to the reducer to decide if it wants to respond to the action.
+
+The switch statement can get quite large over time, Redux provides several helper functions for reducing boilerplate code [here](https://redux.js.org/recipes/reducing-boilerplate) - we make use of the `createReducer` function in the root app.
+
+As well as defining your own reducers, typically you will want a top level reducer that brings them all together and gives your state some structure - here is an example `App.reducer`:
+```
+import { combineReducers } from 'redux';
+import daaasReducer from './daaas.reducer';
+
+const AppReducer = combineReducers({
+  daaas: daaasReducer,
+});
+
+export default AppReducer;
+```
+This is a good way of composing different reducers for different parts of the state; you can also chain reducers to stop any single one getting too long (the action simply trickles down the chain and only reducers that are interested affect the state).
+
+One area of caution - if multiple reducers respond to an action then you have to be careful about the order they are applied and how that affects your state; if it's different parts of the state (e.g. set a loading flag as well as start loading data) then you don't need to worry.
+
+### Connected Components
+The final part of the cycle is then connecting components to the state. Here's an example component:
+```
+import React from 'react';
+import { connect } from 'react-redux';
+
+const ExampleComponent = props => (
+  <div>{props.notifications}</div>
+);
+
+const mapStateToProps = state => {
+  return {
+    notifications: state.daaas.notifications,
+  };
+};
+
+export default connect(mapStateToProps)(ExampleComponent);
+```
+The `react-redux` library will automatically handle calling the update mechanism. Similarly `mapDispatchToProps` can be used to push actions round the one-way data flow (e.g. when a user clicks a button it dispatches an action). As an example:
+```
+const mapDispatchToProps = dispatch => ({
+  clickHandler: () => dispatch(someAction()),
+  updateText: (text) => dispatch(updateTextAction(text))
+})
+```
+and then it's added to the component with `connect(mapStateToProps, mapDispatchToProps)`, from buttons you can then hook up `onClick={props.clickHandler}`.
