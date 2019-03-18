@@ -18,7 +18,9 @@ const AppReducer = (history): Reducer =>
 ```
 Finally update `index.tsx` with a browser history, router middleware, pass the history into the reducer and added a connected router component:
 ```
+import { createBrowserHistory } from 'history';
 import { routerMiddleware, ConnectedRouter } from 'connected-react-router';
+import { Route, Switch } from 'react-router'; // react-router v4
 ...
 
 const history = createBrowserHistory();
