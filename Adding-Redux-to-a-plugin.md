@@ -2,7 +2,7 @@ The root app uses Redux for it's state management, the plugins don't have to as 
 
 The tutorials on the [Redux site](https://redux.js.org/basics/basic-tutorial) are a good starting point but we will also outline the steps here. You can go through the changes for adding Redux to the parent app at commit [8cb635](https://github.com/ral-facilities/daaas-frontend/commit/8cb635a6739cc15a29ec64de9db495a39acc41fc) and then the changes to add testing to it at commit [4ea12](https://github.com/ral-facilities/daaas-frontend/commit/4ea12e8ae47ece534602a2c5aa82d95c465c5e8c).
 
-Read [insert link here] to understand the data flow model first and the various parts needed for React with Redux
+Read [one-way dataflows](https://github.com/ral-facilities/daaas-frontend/wiki/Understanding-one-way-data-flows-with-Redux) to understand the data flow model first and the various parts needed for React with Redux
 
 ## Steps to add Redux
 ### Installation
