@@ -8,7 +8,7 @@
   * [Understanding one-way data flow](https://github.com/ral-facilities/daaas-frontend/wiki/Understanding-one-way-data-flows-with-Redux)
   * Code analysis
   * Testing
-  * Styleguide
+  * [Styleguide](https://github.com/ral-facilities/daaas-frontend/wiki/Styleguide)
   * Performance
 * Developing a plugin
   * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
