@@ -1,7 +1,7 @@
 * Architecture
   * [Architecture](https://github.com/ral-facilities/daaas-frontend/wiki/Architecture)
   * Architectural Decision Records
-  * Testing strategy
+  * [Testing strategy](https://github.com/ral-facilities/daaas-frontend/wiki/Project-Test-Plan)
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
   * [Developer workflow](https://github.com/ral-facilities/daaas-frontend/wiki/Developer-workflow)
