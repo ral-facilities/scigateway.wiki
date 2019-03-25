@@ -3,7 +3,7 @@
 Plugins should use Prettier and ESLint as their static code analysis tools - this provides a standard without having to debate code styles and rules. They can also be enabled as a pre-commit hook that should fix most of the issues automatically.
 
 ```
-npm install --save-dev eslint@5.12.0 @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react
+npm install --save-dev eslint@5.12.0 @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-import eslint-plugin-cypress eslint-plugin-jsx-a11y eslint-plugin-react
 npm install --save-dev prettier eslint-plugin-prettier eslint-config-prettier
 ```
 
@@ -20,6 +20,11 @@ then update `package.json` with the following sections
 ```
   "lint-staged": {
     "src/**/*.{tsx,js,jsx,json}": [
+      "eslint --fix",
+      "prettier --config .prettierrc --write",
+      "git add"
+    ],
+    "cypress/**/*.{tsx,js,jsx}": [
       "eslint --fix",
       "prettier --config .prettierrc --write",
       "git add"
