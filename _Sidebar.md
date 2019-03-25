@@ -1,6 +1,6 @@
 * Architecture
   * [Architecture](https://github.com/ral-facilities/daaas-frontend/wiki/Architecture)
-  * Architectural Decision Records
+  * [Architectural Decision Records](https://github.com/ral-facilities/daaas-frontend/wiki/Architectural-Decision-Records-(ADRs))
   * [Testing strategy](https://github.com/ral-facilities/daaas-frontend/wiki/Project-Test-Plan)
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
