@@ -13,7 +13,7 @@ Project Test strategy is fragmented into development testing, system testing, an
 - Unit and Integration testing for the developed code 
 - UI testing for usability
 - WebAPI endpoints tested for functional, performance and security scenarios
-- Browser compatiblity testing in Chrome, Firefox and Edge 
+- Browser compatibility testing in Chrome, Firefox and Edge 
 
 ### Out-of-scope
 - Migration testing
@@ -22,8 +22,9 @@ Project Test strategy is fragmented into development testing, system testing, an
 - Browsers that are not listed in-scope
 
 -------------------
-For each sprint the test strategy is split broadly into development testing, system testing, and user evaluation. These will be carried out by various members of the project team at different stages:
+For each sprint, the test strategy is split broadly into development testing, system testing, and user evaluation. These will be carried out by various members of the project team at different stages:
 
+![Test strategy](images/TestStrategy.png)
 
 ### Development Testing
 Development testing is managed and maintained by the project developers throughout the development phase. Automated Unit and Integration tests will be created and monitored around all the features where business logic materializes. 
@@ -64,5 +65,5 @@ Unit and Integration tests are carried out in different application layers like 
 
 ### System testing
 - Test scenarios for all user stories
-- A regression test document capturing key userflow.
+- A regression test document capturing key user flows.
 This regression test document may act as Acceptance test script (ATS) as well during user evaluation testing. ATS document will be written as the project pans out and will be completed just before the User Evaluation phase. The test script will be stored on the project repo.
