@@ -15,6 +15,32 @@ You then need to install the dependencies with
 ```
 npm install
 ```
+
+### Hosting plugins for development
+The parent app needs to know what plugins it has to host itself. There is a `serve-plugins.js` script that is called as part of `npm start` but it needs a config file to know what plugins to host. Use `micro-frontend-tools/dev-plugin-settings.example.json` as an example but it could also be a blank array for the `plugins` field.
+
+As an example `dev-plugin-settings.json`:
+```
+{
+  "plugins": [
+    {
+      "type": "static",
+      "location": "path_to_build_folder_for_plugin",
+      "port": 5001
+    }
+  ]
+}
+```
+**N.B.** you only need to add plugins here if you want the parent app to host them during development.
+
+### Parent app settings
+The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). Use `settings.example.json` as an example - the important part is to make sure the plugin section points to each of the plugins with a few restrictions:
+- the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`)
+- the src is either a relative path from the `public` folder (e.g. `/plugins/plugin1`) or more likely a url (e.g. `http://localhost:5002/main.js`). If using the micro-frontend-tools above then each url will be localhost on the port specified in the settings for the tool.
+- you can independently enable/disable plugins using the `enable` boolean
+- location currently has to be `main` but does nothing.
+
+### Starting the site
 The site can then be started in development mode using
 ```
 npm start
