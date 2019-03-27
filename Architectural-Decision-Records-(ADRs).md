@@ -76,7 +76,7 @@ The library
 
 **Context:**
 The application must support a plugin architecture supporting site-specific front end components. 
-A [micro-frontend] (https://micro-frontends.org/) architecture supports this model bringing in UI elements from local files or remotely hosted sites.
+A [micro-frontend](https://micro-frontends.org/) architecture supports this model bringing in UI elements from local files or remotely hosted sites.
 
 **Decision:**
 We have decided to adopt a micro-frontend architecture using the [single-spa](https://single-spa.js.org/) library.
