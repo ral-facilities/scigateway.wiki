@@ -71,7 +71,7 @@ The library
 
 -----------
 
-### 5. Microfrontends
+### 5. Micro-frontends
 **Status:** accepted
 
 **Context:**
