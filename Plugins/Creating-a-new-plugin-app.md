@@ -10,7 +10,9 @@ npx create-react-app my-app --typescript
 ```
 
 ## Modifying the app to be a plugin
+For an example of the code for a plugin see https://github.com/ral-facilities/daaas-frontend-demo-plugin, the modifications made to that app to make it a plugin are described below.
 
+### Building as a library
 To modify a react app to work as a plugin then the webpack config needs to be modified to change the target to be a library. To do this we need to install `react-scripts-rewired`; this allows us to modify the webpack config without doing a full blown eject on the react app.
 
 ```
@@ -47,4 +49,59 @@ React scripts rewired has slightly older requirements for libraries and some may
 For example, when run for the demo plugin then the following had to be downgraded:
 ```
 npm install --save-dev babel-loader@8.0.4 eslint@5.6.0 webpack@4.19.1
+```
+
+### Adding Single-SPA hooks
+The parent app runs [Single-SPA](https://single-spa.js.org/) and so expects certain hooks to be able to load a plugin (i.e. a `bootstrap`, `mount` and `unmount` method).
+
+If the plugin uses React then you can install `single-spa-react`:
+```
+npm install single-spa-react @types/single-spa-react
+```
+and modify `index.tsx` to have the required hooks:
+```
+{ other imports }
+import singleSpaReact from 'single-spa-react';
+...
+
+function domElementGetter(): HTMLElement {
+  // Make sure there is a div for us to render into
+  let el = document.getElementById('demo_plugin');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'demo_plugin';
+    document.body.appendChild(el);
+  }
+
+  return el;
+}
+
+const reactLifecycles = singleSpaReact({
+  React,
+  ReactDOM,
+  rootComponent: App,
+  domElementGetter,
+});
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// Single-SPA bootstrap methods have no idea what type of inputs may be
+// pushed down from the parent app
+export function bootstrap(props: any): Promise<void> {
+  return reactLifecycles.bootstrap(props);
+}
+
+export function mount(props: any): Promise<void> {
+  return reactLifecycles.mount(props);
+}
+
+export function unmount(props: any): Promise<void> {
+  return reactLifecycles.unmount(props);
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+```
+where `demo_plugin` should be swapped for the name of your plugin. Normally, as part of the library we would also want to remove the `ReactDOM.render(...)` line in `index.tsx` but we still want to be able to develop the plugin locally and in isolation, therefore we should only render to the screen if in development mode:
+```
+if (process.env.NODE_ENV === `development`) {
+  ReactDOM.render(<App />, document.getElementById('demo_plugin'));
+}
 ```
