@@ -20,7 +20,22 @@ The DAaaS frontend and any plugins centrally developed will be developed using R
 
 -----------
 
-### 2. Redux for React App State Store
+### 2. The frontend will be developed with Typescript
+**Status:** accepted
+
+**Context:**
+Javascript is an dynamically typed language. Typescript is an extension to the the ECMAScript language specification that 
+strongly types the language.
+
+**Decision:**
+We have decided to adopt the Typescript for frontend development. This will add additional development and compile time checks to the code.
+
+**Consequences:**
+Additional development overhead.
+
+-----------
+
+### 3. Redux for React App State Store
 **Status:** accepted
 
 **Context:**
@@ -34,12 +49,12 @@ No foreseen consequences of this choice.
 
 -----------
 
-### 3. The frontend will use Material-UI components
+### 4. The frontend will use Material-UI components
 **Status:** accepted
 
 **Context:**
 There are multiple UI widget libraries available:
-- [Material-UI](https://material-ui.com/).
+- [Material-UI](https://material-ui.com/),
 - [React Bootstrap](https://react-bootstrap.github.io/)
 
 **Decision:**
@@ -55,3 +70,19 @@ The library
 - is a de-facto industry standard for React UIs
 
 -----------
+
+### 5. Microfrontends
+**Status:** accepted
+
+**Context:**
+The application must support a plugin architecture supporting site-specific front end components. 
+A [micro-frontend] (https://micro-frontends.org/) architecture supports this model bringing in UI elements from local files or remotely hosted sites.
+
+**Decision:**
+We have decided to adopt a micro-frontend architecture using the [single-spa](https://single-spa.js.org/) library.
+
+**Consequences:**
+All UI plugins must include a set of hooks defined in the single-spa model:
+- mount
+- unmount
+- bootstrap.
