@@ -1,11 +1,11 @@
 ## Context
-
+[[/images/architecture_diagrams-Context.png]]
 
 ## Containers
-
+[[/images/architecture_diagrams-Containers.png]]
 
 ## Components
-
+[[/images/architecture_diagrams-Components.png]]
 
 ## Deployment
 
