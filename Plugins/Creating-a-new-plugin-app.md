@@ -105,3 +105,8 @@ if (process.env.NODE_ENV === `development`) {
   ReactDOM.render(<App />, document.getElementById('demo_plugin'));
 }
 ```
+This also means updating the line with `<div id="root"></div>` in `index.html` to 
+```
+<div id="demo_plugin"></div>
+```
+where again `demo_plugin` is the name of your plugin. This simulates how it will be mounted by the parent app (i.e. in to a div with the corresponding ID).
