@@ -1,5 +1,14 @@
 ## Context
+The DAaaS frontend provides an interface for users to talk to multiple systems that are a part of DAaaS;
+- it allows users to explore their data in ICAT
+- ask for new virtual machines via the virtual machine manager
+- interact with third party systems for logging in.
+
 [[/images/architecture_diagrams-Context.png]]
+
+The main consideration for the frontend is that multiple versions of the UI may be deployed at different institutions and they may have different data needs. For example, one deployment may not need an instance of ICAT but use a different data system instead.
+
+For this reason the DAaaS frontend uses a [micro-frontend](https://micro-frontends.org/) based architecture. This means that micro-frontends (which can also be thought of as plugins) can be developed independently by different teams and different deployments can use different plugins.
 
 ## Containers
 [[/images/architecture_diagrams-Containers.png]]
