@@ -10,6 +10,7 @@
   * Testing
   * [Styleguide](https://github.com/ral-facilities/daaas-frontend/wiki/Styleguide)
   * Performance
+  * [Logging](https://github.com/ral-facilities/daaas-frontend/wiki/Logging)
 * Developing a plugin
   * [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
   * [Adding code analysis to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-code-analysis-to-a-plugin)
