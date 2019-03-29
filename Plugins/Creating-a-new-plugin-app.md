@@ -110,3 +110,12 @@ This also means updating the line with `<div id="root"></div>` in `index.html` t
 <div id="demo_plugin"></div>
 ```
 where again `demo_plugin` is the name of your plugin. This simulates how it will be mounted by the parent app (i.e. in to a div with the corresponding ID).
+
+Additionally, you will want to implement the `componentDidCatch` lifecycle method in your root component (`App` in this case). This ensures that if the plugin throws an unhandled error, this method is called and the plugin is not unmounted due to `single-spa` not being able to deal with the error. Additionally, you can use this method to log the error and use it to display a fallback UI (in the example this is done by setting a state variable `hasError`). An example implementation of this is shown below:
+
+```
+public componentDidCatch(error: Error | null): void {
+    this.setState({ hasError: true });
+    log.error(`demo_plugin failed with error: ${error}`);
+}
+```
