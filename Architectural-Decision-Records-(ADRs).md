@@ -108,7 +108,7 @@ Examples include:
 - `daaas:api:register_route` : plugin registration action, published by the parent app for use by all plugins
 - `daaas:toggledraw` : internal parent application redux event
 - `plugin1:api:request` : public action owned by `plugin1`
-- `plugin1:processaction` : private redux action for `plugin`
+- `plugin1:processaction` : private redux action for `plugin1`
 
 **Consequences:**
 Provided all plugins are uniquely named there can be no conflict of actions triggered by plugins.
