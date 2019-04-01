@@ -86,3 +86,31 @@ All UI plugins must include a set of hooks defined in the single-spa model:
 - mount
 - unmount
 - bootstrap.
+
+### 6. Namespaces will be used to partition plugin and parent application events
+
+**Status:** accepted
+
+**Context:**
+Messages are shared between plugins and the parent application via `CustomEvent`s with `typeArg` of `daaas-frontend`. The action wrapped by this event is dispatched as a redux action in the parent app, and if the broadcast property is set, in any other plugin that is listening.
+
+The redux action triggered uses the `action.type` attribute of the event payload.
+
+There is the potential for name clashes between actions defined in plugins for internal use, for consumption by external plugins or by the parent app.
+
+**Decision:**
+We have decided that all event actions must adhere to a namespace pattern: `<plugin_name|daaas>[:api]:<action-name>`.
+- The core API of the parent application will be defined through `daaas:api` actions.
+- The public API of any plugin must include the `:api` element.
+- All plugins must be uniquely named.
+
+Examples include:
+- `daaas:api:register_route` : plugin registration action, published by the parent app for use by all plugins
+- `daaas:toggledraw` : internal parent application redux event
+- `plugin1:api:request` : public action owned by `plugin1`
+- `plugin1:processaction` : private redux action for `plugin`
+
+**Consequences:**
+Provided all plugins are uniquely named there can be no conflict of actions triggered by plugins.
+There is a clear indication whether an event should be handled or ignored.
+There is no requirement for internal messages to remain consistent between versions however breaking changes to any public action should be well publicised before being made.
