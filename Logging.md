@@ -27,3 +27,5 @@ The log level can also be set using the browser's LocalStorage - for example, th
 localStorage.setItem("loglevel", "DESIRED_LEVEL");
 ```
 `setDefaultLevel` will not change the log level if you have this variable set, if you instead use `setLevel` this will override and overwrite your LocalStorage value. If you want to temporarily override your LocalStorage value but not overwrite, use `setLevel(log.levels.DESIRED_LEVEL, false)` which tells `loglevel` to not persist the new value.
+
+Note that this only logs messages to the browser console and so is only visible to the client and is inherently not persisted. If you want to record log events permanently, then another mechanism of sending off the log messages to a server will be required.
