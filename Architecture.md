@@ -11,10 +11,24 @@ The main consideration for the frontend is that multiple versions of the UI may 
 For this reason the DAaaS frontend uses a [micro-frontend](https://micro-frontends.org/) based architecture. This means that micro-frontends (which can also be thought of as plugins) can be developed independently by different teams and different deployments can use different plugins.
 
 ## Containers
+The first point of contact for users will be the parent app, this will actually have very little functionality of it's own but instead will be responsible for pulling in plugins and mounting them. The parent app will also potentially have to direct traffic to other supporting services as well.
+
 [[/images/architecture_diagrams-Containers.png]]
+
+In order to avoid the CORS problem with different plugins and services being hosted on different machines then it will be important to put in some form of API gateway. This might range from a full API gateway solution like [Kong](https://konghq.com/kong/) or [Gravitee](https://gravitee.io), but also more simply a proxying Nginx server.
+
+Most of the functionality of the frontend will be contained in the plugins and hence it is not possible to outline what the system will do here. The primarily functionality of the DAaaS frontend is to handle authentication and load plugins provided at the time of deployment.
+
+
 
 ## Components
 [[/images/architecture_diagrams-Components.png]]
+
+The site itself will be primarily made up of a top-level appbar and a navigation menu on the left. Plugins can then register routes into the parent app. The plugins themselves will be mounted inside the main are of the app.
+
+Notifications will be presented to the user as a toastr in the bottom right.
+
+The parent app will be responsible for authentication, navigation and notifications. Outside of that, the plugins will be responsible for their specific bits of functionality.
 
 ## Deployment
 
