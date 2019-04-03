@@ -104,7 +104,7 @@ As most of the functionality will be provided by the plugins (and the associated
 See the [Project Test Plan](https://github.com/ral-facilities/daaas-frontend/wiki/Project-Test-Plan) for more details about testing the system.
 
 ### Attitude towards bugs and technical debt
-Bugs severely affect the maintainability of the system, as far as is practical we should seek to have a zero bug system - this means that when a bug is identified then it gets prioritised to the top of the backlog and dealt with as soon as possible.
+Bugs severely affect the maintainability of the system, as far as is practical we should seek to have a zero bug system - this means that when a bug is identified then it gets prioritised to the top of the backlog and dealt with as soon as possible. If the bug is deemed not to be a priority then it will be marked as `won't fix` and closed.
 
 This approach should ensure that the number of bugs doesn’t become un-manageable and then ignored because they seem unsolvable.
 
