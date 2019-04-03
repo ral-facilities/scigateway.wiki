@@ -35,7 +35,7 @@ As an example `dev-plugin-settings.json`:
 
 ### Parent app settings
 The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). Use `settings.example.json` as an example - the important part is to make sure the plugin section points to each of the plugins with a few restrictions:
-- the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`)
+- the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`). See an example [here](https://github.com/ral-facilities/daaas-frontend-demo-plugin/blob/master/webpack.config.extend.js).
 - the src is either a relative path from the `public` folder (e.g. `/plugins/plugin1`) or more likely a url (e.g. `http://localhost:5002/main.js`). If using the micro-frontend-tools above then each url will be localhost on the port specified in the settings for the tool.
 - you can independently enable/disable plugins using the `enable` boolean
 - location currently has to be `main` but does nothing.
