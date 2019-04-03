@@ -31,7 +31,13 @@ Notifications will be presented to the user as a toastr in the bottom right.
 The parent app will be responsible for authentication, navigation and notifications. Outside of that, the plugins will be responsible for their specific bits of functionality.
 
 ## Deployment
+To think about how the frontend will be deployed then we need to revisit the container breakdown of the system. The parent app and the api gateway will be deployed on to the same instance but apart from that then there is no restriction of where the other parts are located.
 
+[[/images/architecture_diagrams-Deployment.png]]
+
+The purpose of the api gateway is to allow plugins to be deployed at different locations, similarly, services can also be located on different machines. The proxying done by the api gateway should hide most of this complexity.
+
+Alternatively, all of the plugin code can be packaged up together and served out of the same machine - the downside of this being that the plugins can't update independently or load-balance independently.
 
 ## Architectural Background
 
