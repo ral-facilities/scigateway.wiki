@@ -96,7 +96,7 @@ Reviewers should build the code and run the tests, they should also take note of
 
 ### Security
 
-The DAaaS frontend is only available to authorised users, as such it will need to implement a login capability (usually talking to a back end web api to obtain an authorisation token but potentially using a redirect to an authorisation site and returning with a token). Therefore, the site should be hosted over https to ensure credentials are not transmitted in plain text.
+The DAaaS frontend is only available to authorised users, as such it will need to implement a login capability (usually talking to a back-end web api to obtain an authorisation token but potentially using a redirect to an authorisation site and returning with a token). Therefore, the site should be hosted over https to ensure credentials are not transmitted in plain text.
 
 As most of the functionality will be provided by the plugins (and the associated back-end services they communicate with), then it will be their responsibility to ensure they don't expose vulnerabilities (e.g. SQL/JS injection). The parent app will not be able to control what the plugin is capable of.
 
