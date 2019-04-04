@@ -21,6 +21,11 @@ npm install --save-dev react-scripts-rewired
 Then add a `webpack.config.extend.js` to the root of the codebase with the code:
 ```
 module.exports = (webpackConfig, env, { paths }) => {
+  webpackConfig.externals = {
+    'react': 'React', // Case matters here 
+    'react-dom': 'ReactDOM', // Case matters here
+  }
+
   if (env == "production") {
       webpackConfig.output.library = "demo_plugin"
       webpackConfig.output.libraryTarget = "window"
@@ -35,7 +40,13 @@ module.exports = (webpackConfig, env, { paths }) => {
   return webpackConfig
 }
 ```
-where `demo_plugin` should be changed for the name of your plugin.
+where `demo_plugin` should be changed for the name of your plugin. Note the webpack externals - this will mean that the plugin uses external versions of React and ReactDOM. Add the following to your `index.html`:
+
+```
+<script crossorigin src="https://unpkg.com/react@16/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@16/umd/react-dom.production.min.js"></script>
+```
+inside the body tag. If you need a dev version then you can change these to `react.development.js` and `react-dom.developement.js` temporarily.
 
 Also add a `webpackDevServer.config.extend.js` file with the contents:
 ```
