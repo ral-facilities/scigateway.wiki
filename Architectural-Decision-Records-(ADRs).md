@@ -87,6 +87,8 @@ All UI plugins must include a set of hooks defined in the single-spa model:
 - unmount
 - bootstrap.
 
+-----------
+
 ### 6. Namespaces will be used to partition plugin and parent application events
 
 **Status:** accepted
@@ -114,3 +116,18 @@ Examples include:
 Provided all plugins are uniquely named there can be no conflict of actions triggered by plugins.
 There is a clear indication whether an event should be handled or ignored.
 There is no requirement for internal messages to remain consistent between versions however breaking changes to any public action should be well publicised before being made.
+
+-----------
+
+### 7. Material-UI will not be provided as an external library
+**Status:** accepted
+
+**Context:**
+One of the drawbacks of micro-frontends is that the overall size can get large if they all include copies of the same library. For this reason the parent app includes a copy of common libraries (e.g. React and ReactDOM) that plugins can use.
+
+**Decision:**
+We will not make Material-UI available via the parent app. We tried this and it made the referencing very difficult in the source code (it couldn't use the normal `import` syntax and had to be accessed from `window[material-ui]`. The complexity this would have introduced onto plugin developers was deemed to be too great and not worth the space savings at this point in time.
+
+**Consequences:**
+All plugins will need to include their parts of Material-UI - this will mean repeated instances of parts of the library and could lead to a large overall bundle size.
+This should be monitored and this ADR should be revisited if it becomes an issue.
