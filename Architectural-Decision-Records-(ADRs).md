@@ -101,16 +101,17 @@ The redux action triggered uses the `action.type` attribute of the event payload
 There is the potential for name clashes between actions defined in plugins for internal use, for consumption by external plugins or by the parent app.
 
 **Decision:**
-We have decided that all event actions must adhere to a namespace pattern: `<plugin_name|daaas>[:api]:<action-name>`.
+We have decided that all event actions must adhere to a namespace pattern: `<plugin_name|daaas>[:api]:<action_name>`.
 - The core API of the parent application will be defined through `daaas:api` actions.
 - The public API of any plugin must include the `:api` element.
 - All plugins must be uniquely named.
+- Event names will be `underscore_separated_words`
 
 Examples include:
 - `daaas:api:register_route` : plugin registration action, published by the parent app for use by all plugins
-- `daaas:toggledraw` : internal parent application redux event
+- `daaas:toggle_drawer` : internal parent application redux event
 - `plugin1:api:request` : public action owned by `plugin1`
-- `plugin1:processaction` : private redux action for `plugin1`
+- `plugin1:process_action` : private redux action for `plugin1`
 
 **Consequences:**
 Provided all plugins are uniquely named there can be no conflict of actions triggered by plugins.
