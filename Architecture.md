@@ -17,7 +17,7 @@ The first point of contact for users will be the parent app, this will actually 
 
 In order to avoid the CORS problem with different plugins and services being hosted on different machines then it will be important to put in some form of API gateway. This might range from a full API gateway solution like [Kong](https://konghq.com/kong/) or [Gravitee](https://gravitee.io), but also more simply a proxying Nginx server.
 
-Most of the functionality of the frontend will be contained in the plugins and hence it is not possible to outline what the system will do here. The primarily functionality of the DAaaS frontend is to handle authentication and load plugins provided at the time of deployment.
+Most of the functionality of the frontend will be contained in the plugins and hence it is not possible to outline what the system will do here. The primary functionality of the DAaaS frontend is to handle authentication and load plugins provided at the time of deployment.
 
 
 
