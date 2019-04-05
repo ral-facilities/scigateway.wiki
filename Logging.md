@@ -20,7 +20,15 @@ You can set the default log level globally by using:
 ```
 log.setDefaultLevel(log.levels.DESIRED_LEVEL)
 ```
-This will disable all messaged below the level specified. This is useful to set different log levels for production and development.
+Where DISIRED_LEVEL can be any of the following values, from most to least verbose:
+- `TRACE`
+- `DEBUG`
+- `INFO`
+- `WARN`
+- `ERROR`
+- `SILENT`
+
+This will disable all messages below the level specified. This is useful to set different log levels for production and development.
 
 The log level can also be set using the browser's LocalStorage - for example, this would be useful to use to debug the production site. You can set this variable by running the command below in the browser console:
 ```
