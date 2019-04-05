@@ -20,7 +20,7 @@ You can set the default log level globally by using:
 ```
 log.setDefaultLevel(log.levels.DESIRED_LEVEL)
 ```
-Where DISIRED_LEVEL can be any of the following values, from most to least verbose:
+Where DESIRED_LEVEL can be any of the following values, from most to least verbose:
 - `TRACE`
 - `DEBUG`
 - `INFO`
