@@ -40,6 +40,8 @@ The parent app also needs a `settings.json` file in the `public` folder, this te
 - you can independently enable/disable plugins using the `enable` boolean
 - location currently has to be `main` but does nothing.
 
+There is also a section for the feature switches available to the app as well as where the UI strings are loaded from.
+
 ### Starting the site
 The site can then be started in development mode using
 ```
