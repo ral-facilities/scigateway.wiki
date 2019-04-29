@@ -17,6 +17,7 @@
   * [Adding testing to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-testing-to-a-plugin)
   * [Adding Redux to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-Redux-to-a-plugin)
   * [Adding routing to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-routing-to-a-plugin)
+  * [Push notifications](https://github.com/ral-facilities/daaas-frontend/wiki/Push-notifications)
 * Deployment
   * Deploying the root app
   * Deploying plugins
