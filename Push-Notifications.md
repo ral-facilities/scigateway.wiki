@@ -13,7 +13,7 @@ only to convert notifications pushed through a connected WebSocket into DaaaS ap
 For the demonstration it is incorporated into the single demonstration plugin which registers
 multiple UI routes.
 
-![WebSocket Block diagram](./notifications.png)
+![WebSocket Block diagram](./images/notifications.png)
 
 ## Demonstration server
 
