@@ -13,7 +13,7 @@ The DaaaS application will route requests from the main application page to plug
 ### Notes on configuration
 
 - Kong requires a database backend which can be [Cassandra](http://cassandra.apache.org/) or [PostgreSQL](https://www.postgresql.org/).
-- Documentation is quite clear on how proxy should be configured: https://docs.konghq.com/1.0.x/proxy/, however configuration is NON TRIVIAL and made via REST API calls.
+- Documentation is quite clear on how the proxy should be configured: https://docs.konghq.com/1.0.x/proxy/, however configuration is NON TRIVIAL and made via REST API calls.
 - [Konga](https://github.com/pantsel/konga) is third-party UI that has been developed for Kong configuration
 
 ### Deployment
