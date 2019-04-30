@@ -29,7 +29,7 @@ Download the docker compose file from GitHub and start it with
   docker-compose up
 ~~~~
 This creates a running instance of Kong (admin on `localhost:8001`) which persists configuration between sessions.
-For safety, all configuration should be scripted so it can be managed and updated is the docker images are replaced.
+For safety, all configuration should be scripted so it can be managed and updated if the docker images are replaced.
 
 Services are added, updated and removed through a straightforward [REST API](https://docs.konghq.com/1.0.x/admin-api/).
 
