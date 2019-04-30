@@ -17,7 +17,7 @@ Create a new `state` folder in your `src` folder, make a new `types.tsx` file an
 export const {{action}}Type = '{{string identifying action}}';
 
 export interface {{action}}Payload {
-  {{property}}: {{proprtyType}}
+  {{property}}: {{propertyType}}
 }
 ```
 where `action`, `string identifying action`, `property` and `propertyType` need to be defined.
