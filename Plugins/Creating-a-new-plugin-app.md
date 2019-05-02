@@ -130,3 +130,5 @@ public componentDidCatch(error: Error | null): void {
     log.error(`demo_plugin failed with error: ${error}`);
 }
 ```
+
+To read more about this see [React Error Boundaries](https://reactjs.org/docs/error-boundaries.html)
