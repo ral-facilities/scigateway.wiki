@@ -6,6 +6,8 @@ To develop the DAaaS frontend you will need the following tools:
 
 Installation instructions are available on the sites for each tool and depend on your operating system, e.g. node can be installed as an msi on a windows machine
 
+Note: if installing Node.js on Linux machines please read https://nodejs.org/en/download/package-manager/ as these detail how to ensure you are able to get the most recent version of Node.js on your machine, rather than an old version in the default package.
+
 ## Starting development
 First of all you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
 ```
