@@ -19,10 +19,8 @@
 1. Get the pull request reviewed, if more work needs to be done go back to step 4.
 1. Wait for the automated build (if it exists, otherwise the reivewer should do these steps)
 1. Once a pull request is approved then it can be merged back into `origin/master`
-1. Move the story to `In Testing` on the board
-1. Wait for the automated build for the merge in to `master`.
-1. Get the story tested by a tester, if more work needs to be done then go back to step 4.
-1. When approved by the tester, move the story to `Done` and close the issue.
+1. Wait for the automated build for the merge in to `master` to pass.
+1. Move the story to `Done` and close the issue.
 
 ## Story State Transitions
 
