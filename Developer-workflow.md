@@ -1,5 +1,5 @@
 ## Workflow
-1. Select a story from the [board](https://github.com/ral-facilities/daaas-frontend/projects/1).
+1. Select a story from the [board](https://github.com/orgs/ral-facilities/projects/2).
 1. Pull the latest version of the `master` branch
 1. Create a branch from there called `feature/{insert general name of story}-#{story number}`
 1. Put the story into `In Progress` on the board
@@ -24,15 +24,17 @@
 
 ## Story State Transitions
 
-- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `DAaaS frontend` **project** in the drop-downs on the right hand side of the issue description).
+- Stories move to the `Backlog` when they need to be done but not in the current sprint.
+
+- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `TopCAT Rewrite/DAaaS Frontend` **project** in the drop-downs on the right hand side of the issue description). If the issue is not intended to be worked on during the current sprint, then please move the issue to `Backlog`
 
 - Stories move to `In Progress` when development work is started on them. A developer should be assigned to the issue at this point.
 
 - Stories move to `In Review` once they are dev-complete and a pull request has been made. New code must remain on the feature branch until the pull request is approved.
 
-- Stories move to `In Testing` once the pull request has been approved and merged back in to master. The purpose of this testing is to ensure the acceptance criteria for a story has been met and that the new functionality has not caused any issues with the wider system.
+- Stories move to `Blocked` when the issue is unable to be completed due to ext.
 
-- Stories move to `Done` when they have been approved by a tester, thus indicating the functionality described in the story has been added to the system. The story can be closed at this point.
+- Stories move to `Done` once the pull request has been approved and merged back in to master, thus indicating the functionality described in the story has been added to the system. The story can be closed at this point.
 
 ## Branching Strategy
 When working on a new feature the branch should follow the naming convention `feature/{insert general name of story}-#{story number}`. This indicates it is new functionality as well as linking it to the story (for potential future requirement tracing)
@@ -66,7 +68,7 @@ At this point you can then make a new pull request.
 When a branch is ready to be merged back in then you should create a pull request in GitHub. The description should contain:
 
 - A general description of the changes in the pull request
-- A link to connect the PR to the issue (connect to #{issue number})
+- A link to connect the PR to the issue (connect to #{issue number} or Closes #{issue number} if your PR fixes the issue)
 - A method for testing the changes, particularly if they are visual in nature (e.g. describe which StoryBook story to look at or which url to visit). You may also want to consider adding a screenshot of the changes.
 
 Generally the `PULL_REQUEST.md` template in the `.github` folder provides a lot of this structure and you just need to fill in the parts of the template.
