@@ -90,7 +90,12 @@ When creating a pull request you should also add the comment
 connect to #{issue number}
 ```
 
-to the description to link the pull request to the issue.
+to the description to link the pull request to the issue. It is useful to change this to 
+
+```
+Closes #{issue number}
+```
+if your pull request completely closes an issue as then GitHub will automatically close the issue once the pull request is approved and merged.
 
 Reviewers should build the code and run the tests, they should also take note of the impact on code coverage. The aim is to maintain a high level of coverage (e.g. over 90% is good) but whilst being pragmatic, it is not an exercise in getting a high number but rather making sure the new code is sufficiently tested for maintainability.
 
