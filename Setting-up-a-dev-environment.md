@@ -42,7 +42,14 @@ The parent app also needs a `settings.json` file in the `public` folder, this te
 - you can independently enable/disable plugins using the `enable` boolean
 - location currently has to be `main` but does nothing.
 
-There is also a section for the feature switches available to the app as well as where the UI strings are loaded from.
+There are also other sections:
+- `features`: turn specific features of the site on or off
+- `ui-strings`: where to find file that details the strings the UI will use for text - see [/public/res/default.json](https://github.com/ral-facilities/daaas-frontend/blob/master/public/res/default.json) for the defaults
+- `auth-provider`: what authentication provider to use 
+  - `jwt`: run your own auth server which accepts "username" and "password" as valid credentials
+  - `github`: use github account to sign in via redirect
+- `help-tour-steps`: an array of objects with a CSS selector as the `target` and the text to display in the tooltip as the `content` e.g. `{target: "#my-tour-step", content: "This is my tour step!"}`
+
 
 ### Starting the site
 The site can then be started in development mode using
