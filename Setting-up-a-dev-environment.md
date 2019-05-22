@@ -30,6 +30,10 @@ You then need to install the dependencies with
 npm install
 ```
 
+When switching branches you may need to run `npm install` if the branch you are on has installed extra dependencies
+
+If you get errors about dependencies not being met, especially after switching branches, then this may be due to npm having mismatching versions and getting stuck and unable to upgrade. This can usually be fixed by deleting the `node_modules` folder and running `npm install` freshly (warning: reinstalling all dependencies will take a little while!)
+
 ### Hosting plugins for development
 The parent app needs to know what plugins it has to host itself. There is a `serve-plugins.js` script that is called as part of `npm start` but it needs a config file to know what plugins to host. Use `micro-frontend-tools/dev-plugin-settings.example.json` as an example but it could also be a blank array for the `plugins` field.
 
