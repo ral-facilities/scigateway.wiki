@@ -8,6 +8,18 @@ Installation instructions are available on the sites for each tool and depend on
 
 Note: if installing Node.js on Linux machines please read https://nodejs.org/en/download/package-manager/ as these detail how to ensure you are able to get the most recent version of Node.js on your machine, rather than an old version in the default package.
 
+## New developer tutorials
+
+Here's a list of useful tutorials to help new developers learn the technologies required:
+
+- Javascript: [Intro to Javascript](https://www.codecademy.com/learn/introduction-to-javascript), [Async Javascript](https://www.codecademy.com/learn/asynchronous-javascript), [JS Handbook](https://flaviocopes.com/page/ebooks/)
+- ES6 Javascript: [The ES6 Guide](https://flaviocopes.com/es6/)
+- React: [Official Tutorial](https://reactjs.org/tutorial/tutorial.html), [codecademy](https://www.codecademy.com/learn/react-101), [React Handbook](https://flaviocopes.com/page/ebooks/)
+- Redux: [Official Tutorial](https://redux.js.org/basics/basic-tutorial)
+- Typescript with React + Redux: [React & Redux in TypeScript - Static Typing Guide](https://github.com/piotrwitek/react-redux-typescript-guide/blob/master/README.md)
+
+Feel free to add any other learning resources you find useful to this section.
+
 ## Starting development
 First of all you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
 ```
