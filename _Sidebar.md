@@ -19,6 +19,7 @@
   * [Adding Redux to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-Redux-to-a-plugin)
   * [Adding routing to a plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Adding-routing-to-a-plugin)
   * [Push notifications](https://github.com/ral-facilities/daaas-frontend/wiki/Push-notifications)
+  * [Messaging](https://github.com/ral-facilities/daaas-frontend/wiki/Messaging)
 * Deployment
   * Deploying the root app
   * Deploying plugins
