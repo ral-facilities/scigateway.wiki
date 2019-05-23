@@ -21,7 +21,9 @@ This component is responsible for generating a session token and storing a paylo
 
 This is the serverside component to the plugin. It can authenticate the session id against the Session Manager and retrieve the session payload.
 
-## 
+## Logic Flow
+
+The steps below show the flow of logic for a user logging in an using a plugin.
 
 1) A user logins via their web browser
 2) Credentials are passed to the Auth Gateway
@@ -31,9 +33,9 @@ This is the serverside component to the plugin. It can authenticate the session 
 6) When a user makes a call via a plugin, the session id contained in the HTTP cookie will be passed down to the plugin serverside which can use it to 1) verify and identify the user, 2) access the payload data 
 7) Response (and payload) are sent back to the Plugin Serverside. 
 
+## Session Payload
 
-
-Session Payload
+Below is the type of payload data that can be attached to the session.
 
 session id : createtime
              expiretime
@@ -42,7 +44,6 @@ session id : createtime
              icat_session_id
              oauth_token 
 
+## Auth Plugin?
 
 The Auth Client and Auth Gateway could be package up together in a similar way to the plugins - a client side and server side component. The main root application in the browser would read in the location of the authentication plugin and load it.
-
-
