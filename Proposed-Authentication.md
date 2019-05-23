@@ -2,7 +2,7 @@ The design below shows a mechanism for allowing the web frontend application to 
 
 The diagram shows the basic flow that would happen when a user logins and then makes use of a plugin.
 
-
+![](https://user-images.githubusercontent.com/5726216/58238903-02364200-7d40-11e9-93d1-c991d4c9f098.png)
 
 ### Auth Client
 
