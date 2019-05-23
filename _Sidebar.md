@@ -4,6 +4,8 @@
   * [Testing strategy](https://github.com/ral-facilities/daaas-frontend/wiki/Project-Test-Plan)
   * [Gateway API](https://github.com/ral-facilities/daaas-frontend/wiki/Gateway-API)
   * [Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Authentication)
+  * [Proposed-Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Proposed-Authentication)
+
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
   * [Developer workflow](https://github.com/ral-facilities/daaas-frontend/wiki/Developer-workflow)
