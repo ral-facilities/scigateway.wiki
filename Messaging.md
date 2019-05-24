@@ -48,7 +48,7 @@ document.dispatchEvent(
 
 For information on how actions should be named, see [ADR decision 6](https://github.com/ral-facilities/daaas-frontend/wiki/Architectural-Decision-Records-(ADRs)#6-namespaces-will-be-used-to-partition-plugin-and-parent-application-events).
 
-### Recieving messages
+### Receiving messages
 
 In order to be able to listen for events, you should add an event listener that listens to `daaas-frontend` events and perform some check on what the type of the event is and perform the relevant action needed when a message of that typ is recieved. e.g.
 
