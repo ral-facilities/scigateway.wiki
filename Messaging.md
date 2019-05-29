@@ -26,6 +26,7 @@ In order for plugins to be able to communicate to the parent app and other plugi
     severity: string;  // one of "success", "warning" or "error" - details the type of notification. errors and warning generate popup notifications
   } 
   ```
+- `daaas:api:invalid_token`: used to invalidate the session token of the parent app. This will consequently redirect the user to the login page to refresh their tokens
 ## Implementing messaging
 
 ### Sending messaging
