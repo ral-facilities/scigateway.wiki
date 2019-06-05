@@ -65,6 +65,7 @@ There are also other sections:
   - `jwt`: run your own auth server which accepts "username" and "password" as valid credentials
   - `github`: use github account to sign in via redirect
 - `help-tour-steps`: an array of objects with a CSS selector as the `target` and the text to display in the tooltip as the `content` e.g. `{target: "#my-tour-step", content: "This is my tour step!"}`
+- `ga-tracking-id`: The google analytics tracking ID to use - see the [Analytics](https://github.com/ral-facilities/daaas-frontend/wiki/Analytics) page for info on how to find this
 
 
 ### Starting the site
