@@ -31,7 +31,7 @@ Install Cypress (https://www.cypress.io/)
 ```
 npm install cypress
 ```
-Run `cypress open` to create a new cypress project in your code base, then add new commands to the scripts section of your `package.json` to run the e2e tests:
+Run `npx cypress open` to create a new cypress project in your code base, then add new commands to the scripts section of your `package.json` to run the e2e tests:
 ```
 "cy:open": "cypress open",
 "cy:run": "cypress run",
