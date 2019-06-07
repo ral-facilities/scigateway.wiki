@@ -45,6 +45,22 @@ Also update the contents of `cypress.json`:
 }
 ```
 
+To be able to use TypeScript in Cypress, add the following `.tsconfig` file to the `/cypress` folder
+
+```
+{
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": "../node_modules",
+    "target": "es5",
+    "lib": ["es5", "dom"],
+    "types": ["cypress"]
+  },
+  "include": ["**/*"]
+}
+
+```
+
 You need to be running your site at the time you run these tests (i.e. run `npm start` in a separate console). To make this easier you may want to define an end-to-end server file to serve the built artifacts using node so that no browser is required. For example, see [server/e2e-test-server.js](https://github.com/ral-facilities/daaas-frontend/blob/master/server/e2e-test-server.js)
 
 Install `cross-env` and `start-server-and-test`:
