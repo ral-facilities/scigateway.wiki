@@ -29,7 +29,7 @@ As well as conventional javascript tests there are also snapshot tests for the c
 ## Adding end-to-end testing
 Install Cypress (https://www.cypress.io/)
 ```
-npm install cypress
+npm install --save-dev cypress
 ```
 Run `npx cypress open` to create a new cypress project in your code base, then add new commands to the scripts section of your `package.json` to run the e2e tests:
 ```
