@@ -1,5 +1,3 @@
-# Testing
-
 We use automated tests to ensure quality code and speed up the discovery of bugs and regressions and to ensure that we have delivered user stories. 
 
 ## Running tests
