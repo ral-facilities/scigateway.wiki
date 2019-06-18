@@ -11,7 +11,7 @@ This is the authentication interface in the browser and is the interface the use
 
 ### Auth Gateway
 
-This service provides an API interface to accept credentials from the Auth Client. These could be a username and password or a token eg. OAuth. If needed, it use the credentials to authenticate against other systems such as LDAP or ICAT. Upon successful authentication, the Auth Gateway can submit a request for a new session id to the Session Manager. Along with this request it can send a payload of data to be assigned to that session eg. username, ids etc ...
+This service provides an API interface to accept credentials from the Auth Client. These could be a username and password or a token e.g. OAuth. If needed, it uses the credentials to authenticate against other systems such as LDAP or ICAT. Upon successful authentication, the Auth Gateway can submit a request for a new session id to the Session Manager. Along with this request it can send a payload of data to be assigned to that session e.g. username, ids etc.
 
 ### Session Manager
 
