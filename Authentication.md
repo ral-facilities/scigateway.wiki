@@ -1,6 +1,6 @@
 # Authentication
 
-The authorisation of the parent application is handled by creating a new authentication provider that extends `src/authentication/baseAuthProvider`. Additionally, the parent app should be also modified so that it recognises the new provider by editing `handleAuthProviderUpdate` in `daaas.reducer` so that it is able to regonise a value for `auth-provider` in `settings.json` that matches your new auth provider.
+The authorisation of the parent application is handled by creating a new authentication provider that extends `src/authentication/baseAuthProvider`. Additionally, the parent app should be also modified so that it recognises the new provider by editing `handleAuthProviderUpdate` in `daaas.reducer` so that it is able to regonise a value for `auth-provider` in `public/settings.json` that matches your new auth provider.
 
 ## BaseAuthProvider
 
