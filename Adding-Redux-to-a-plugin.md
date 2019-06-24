@@ -12,7 +12,7 @@ npm install --save redux redux-thunk redux-logger react-redux@5.1.1 @types/react
 ```
 
 ### Types
-Create a new `state` folder in your `src` folder, make a new `types.tsx` file and add a type for a new action
+Create a new `state` folder in your `src` folder, make a new `actions.types.tsx` file and add a type for a new action
 ```
 export const {{action}}Type = '{{string identifying action}}';
 
@@ -21,6 +21,28 @@ export interface {{action}}Payload {
 }
 ```
 where `action`, `string identifying action`, `property` and `propertyType` need to be defined.
+
+Additionally, make a `app.types.tsx` file to store any non-action types, and you will need to define some overall types:
+
+```
+import { ThunkAction } from 'redux-thunk';
+import { AnyAction } from 'redux';
+
+export interface AppState {}
+
+export interface StateType {
+  app: AppState;
+}
+
+export interface ActionType<T> {
+  type: string;
+  payload: T;
+}
+
+export type ThunkResult<R> = ThunkAction<R, StateType, null, AnyAction>;
+```
+
+`AppState` will be the custom state object of the application, so add any new state items to this type, and the `StateType` is the overall type of the redux store - these are separate so that we can store other things (e.g. the `router` state) separate from our custom state. The other types are some generic types for Actions and Thunks which are needed to define our own actions and thunks.
 
 ### Actions
 Add a new `actions` folder inside the `state` folder and start building actions:
