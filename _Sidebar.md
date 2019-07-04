@@ -5,6 +5,7 @@
   * [Gateway API](https://github.com/ral-facilities/daaas-frontend/wiki/Gateway-API)
   * [Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Authentication)
   * [Proposed-Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Proposed-Authentication)
+  * [JWT Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/JWT-Authentication-Proposal)
 
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
