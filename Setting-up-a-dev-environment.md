@@ -84,7 +84,7 @@ In order to get any actual functionality, the parent app needs to load plugins. 
 
 Similar to the parent app, to begin you'll need to clone the git repository.
 ```
-git clone https://github.com/ral-facilities/daaas-frontend.git
+git clone https://github.com/ral-facilities/daaas-frontend-demo-plugin.git
 ```
 You then need to install the dependencies with 
 ```
