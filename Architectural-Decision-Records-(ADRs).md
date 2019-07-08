@@ -132,3 +132,35 @@ We will not make Material-UI available via the parent app. We tried this and it 
 **Consequences:**
 All plugins will need to include their parts of Material-UI - this will mean repeated instances of parts of the library and could lead to a large overall bundle size.
 This should be monitored and this ADR should be revisited if it becomes an issue.
+
+-----------
+
+### 8. Google analytics will be used to track page views and some user actions
+**Status:** accepted
+
+**Context:**
+In order to be able to log what users commonly do better than the current TopCAT, we need to log pageviews and any actions that we would like to be able to how they are being used.
+
+**Decision:**
+We will use Google Analytics via the `react-ga` library
+
+**Consequences:**
+Google analytics will be used to track pageviews and actions.
+The application will have to obtain user consent to use Google Analytics.
+We will not be in complete control of our log data - this decision is to be revisited later on if/when a server side logging mechanism is added.
+
+-----------
+
+### 8. `datagateway-table`: Downloading files will be performed via a link to the IDS in a new tab
+**Status:** accepted
+
+**Context:**
+The current TopCAT uses `<iframe>` to allow users to download files obtained from the IDS. However, if the IDS call fails then this doesn't provide any feedback to the user. In order to improve the user experience in the failure case, the error must be visible in some way.
+
+**Decision:**
+We will instead create an invisible link to the IDS and open it in a new tab. This tab then either disappears and shows the user the download dialogue in the success case or displays the IDS error page in the failure case.
+
+**Consequences:**
+The user will be able to see if the download call failed.
+The error appears in a new tab and our application tab is left as it is.
+We disrupt the user experience by opening new tabs and showing errors in a new tab. This will be fixed in [datagateway-table#3](https://github.com/ral-facilities/datagateway-table/issues/3), which will then supersede this ADR.
