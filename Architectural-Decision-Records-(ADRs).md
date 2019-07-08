@@ -151,7 +151,7 @@ We will not be in complete control of our log data - this decision is to be revi
 
 -----------
 
-### 8. `datagateway-table`: Downloading files will be performed via a link to the IDS in a new tab
+### 9. `datagateway-table`: Downloading files will be performed via a link to the IDS in a new tab
 **Status:** accepted
 
 **Context:**
