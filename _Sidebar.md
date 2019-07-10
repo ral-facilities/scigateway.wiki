@@ -6,6 +6,7 @@
   * [Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Authentication)
   * [Proposed-Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/Proposed-Authentication)
   * [JWT Authentication](https://github.com/ral-facilities/daaas-frontend/wiki/JWT-Authentication-Proposal)
+  * [Table library comparison](https://github.com/ral-facilities/daaas-frontend/wiki/Table-library-comparison)
 
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
