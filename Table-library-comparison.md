@@ -12,9 +12,14 @@ In order to support a filesystem view of the data, the library could ideally sup
 
 # Candidate libraries
 
+This [site](https://github.com/FancyGrid/awesome-grid) maintains a list of curated table/grid Javascript libraries.
+
+The libraries that were investigated are:
 - material-table
 - [react-virtualized](https://github.com/bvaughn/react-virtualized) (see [demo](http://www.reactvirtualized.com))
 - ag-grid-community
+
+Others to consider:
 - [react-table](https://github.com/tannerlinsley/react-table)
 
 
