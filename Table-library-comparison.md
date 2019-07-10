@@ -1,8 +1,10 @@
 # Requirements
 
+The current [Topcat source code](https://github.com/icatproject/topcat) relies on the [ui-grid](http://ui-grid.info/) AngularJS library (see also the [ui-grid github](https://github.com/angular-ui/ui-grid) repository).
+
 We need to select a Javascript library compatible with the React framework with support for the following functionality:
-- sort
-- filter
+- column sorting
+- column filtering
 - row selection
 - row expansion (to show details of the entity described in the row)
 
