@@ -8,7 +8,15 @@ We need to select a Javascript library compatible with the React framework with 
 
 In order to support a filesystem view of the data, the library could ideally support some tree visualisation. However, this is not strictly necessary as we could select a separate library for such data representation.
 
+# Candidate libraries
 
+- material-table
+- react-virtualized
+- ag-grid-community
+
+
+
+# Libraries comparison
 ## material-table
 
 | PROS                                                                                                                    | CONS                                                                                                               |
