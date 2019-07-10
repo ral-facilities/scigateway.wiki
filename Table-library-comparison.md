@@ -1,3 +1,14 @@
+# Requirements
+
+We need to select a Javascript library compatible with the React framework with support for the following functionality:
+- sort
+- filter
+- row selection
+- row expansion (to show details of the entity described in the row)
+
+In order to support a filesystem view of the data, the library could ideally support some tree visualisation. However, this is not strictly necessary as we could select a separate library for such data representation.
+
+
 ## material-table
 
 | PROS                                                                                                                    | CONS                                                                                                               |
