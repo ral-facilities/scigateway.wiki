@@ -13,8 +13,9 @@ In order to support a filesystem view of the data, the library could ideally sup
 # Candidate libraries
 
 - material-table
-- react-virtualized
+- [react-virtualized](https://github.com/bvaughn/react-virtualized) (see [demo](http://www.reactvirtualized.com))
 - ag-grid-community
+- [react-table](https://github.com/tannerlinsley/react-table)
 
 
 
