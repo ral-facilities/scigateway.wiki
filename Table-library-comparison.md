@@ -19,7 +19,7 @@ There is a great variety of React-based Javascript libraries supporting table/gr
 The libraries that were investigated as part of the DataGateway Table plugin are:
 - [material-table](https://github.com/mbrn/material-table)
 - [react-virtualized](https://github.com/bvaughn/react-virtualized) (see [demo](http://www.reactvirtualized.com))
-- ag-grid-community
+- [ag-grid-community](https://github.com/ag-grid/ag-grid)
 
 Others to consider:
 - [react-table](https://github.com/tannerlinsley/react-table)
