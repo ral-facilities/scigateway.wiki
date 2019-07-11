@@ -1,8 +1,8 @@
 # Requirements
 
-The current [Topcat source code](https://github.com/icatproject/topcat) relies on the [ui-grid](http://ui-grid.info/) AngularJS library (see also the [ui-grid github](https://github.com/angular-ui/ui-grid) repository).
+The current [Topcat source code](https://github.com/icatproject/topcat) relies on the [ui-grid](http://ui-grid.info/) AngularJS library (see also the [ui-grid github](https://github.com/angular-ui/ui-grid) repository), and thus we need to explore other libraries to replace it for the React-based DataGateway development.
 
-We need to select a Javascript library compatible with the React framework with support for the following functionality:
+The requirements are to select a Javascript library compatible with the React framework with - at least - support for the following functionality:
 - column sorting
 - column filtering
 - row selection
@@ -10,12 +10,14 @@ We need to select a Javascript library compatible with the React framework with 
 
 In order to support a filesystem view of the data, the library could ideally support some tree visualisation. However, this is not strictly necessary as we could select a separate library for such data representation.
 
+Another consideration for the choice of table library is taking into account that we have made the [Architectural Decision](https://github.com/ral-facilities/daaas-frontend/wiki/Architectural-Decision-Records-(ADRs)#4-the-frontend-will-use-material-ui-components) of relying on the material-ui library as a standard component library.
+
 # Candidate libraries
 
-This [site](https://github.com/FancyGrid/awesome-grid) maintains a list of curated table/grid Javascript libraries.
+There is a great variety of React-based Javascript libraries supporting table/grid functionality, which range from simple tables to having Spreadsheet-like functionality (including editing). This [site](https://github.com/FancyGrid/awesome-grid) maintains a list of curated table/grid Javascript libraries with various features.
 
-The libraries that were investigated are:
-- material-table
+The libraries that were investigated as part of the DataGateway Table plugin are:
+- [material-table](https://github.com/mbrn/material-table)
 - [react-virtualized](https://github.com/bvaughn/react-virtualized) (see [demo](http://www.reactvirtualized.com))
 - ag-grid-community
 
