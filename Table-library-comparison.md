@@ -17,7 +17,7 @@ Another consideration for the choice of table library is taking into account tha
 There is a great variety of React-based Javascript libraries supporting table/grid functionality, which range from simple tables to having Spreadsheet-like functionality (including editing). This [site](https://github.com/FancyGrid/awesome-grid) maintains a list of curated table/grid Javascript libraries with various features.
 
 The libraries that were investigated as part of the DataGateway Table plugin are:
-- [material-table](https://github.com/mbrn/material-table)
+- [material-table](https://github.com/mbrn/material-table) (see [details and examples](https://material-table.com/#/))
 - [react-virtualized](https://github.com/bvaughn/react-virtualized) (see [demo](http://www.reactvirtualized.com))
 - [ag-grid-community](https://github.com/ag-grid/ag-grid)
 
