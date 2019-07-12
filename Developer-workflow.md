@@ -7,14 +7,14 @@
     1. Develop code/write tests
     1. Ensure all tests pass
     1. Run linter and fix issues
-    1. Commit
+    1. Commit - ideally, each commit message should have the issue number included, so that we can track the code related to resolving the issue
     1. (optionally) push to origin
 1. Merge `origin/master` into your feature branch.
 1. Run unit tests
 1. Check impact on coverage
 1. Run e2e tests
 1. Push to `origin`
-1. Make a pull request
+1. Make a pull request - the PR description should also point to the relevant issue
 1. Put the story into `In Review` on the board
 1. Get the pull request reviewed, if more work needs to be done go back to step 4.
 1. Wait for the automated build (if it exists, otherwise the reivewer should do these steps)
