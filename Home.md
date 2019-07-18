@@ -5,5 +5,6 @@ SciGateway is the parent React application for different micro-front ends with m
 The relevant Github repositories are:
 - SciGateway - parent application: https://github.com/ral-facilities/daaas-frontend
 - Demo Plugin: https://github.com/ral-facilities/daaas-frontend-demo-plugin
-- DataGateway table plugin
+- DataGateway table plugin:https://github.com/ral-facilities/datagateway-table
+- API: https://github.com/ral-facilities/datagateway-api
 
