@@ -1,5 +1,5 @@
 ## Context
-The DAaaS frontend provides an interface for users to talk to multiple systems that are a part of DAaaS;
+The SciGateway frontend provides an interface for users to talk to multiple systems that are a part of DAaaS;
 - it allows users to explore their data in ICAT
 - ask for new virtual machines via the virtual machine manager
 - interact with third party systems for logging in.
@@ -8,7 +8,7 @@ The DAaaS frontend provides an interface for users to talk to multiple systems t
 
 The main consideration for the frontend is that multiple versions of the UI may be deployed at different institutions and they may have different data needs. For example, one deployment may not need an instance of ICAT but use a different data system instead.
 
-For this reason the DAaaS frontend uses a [micro-frontend](https://micro-frontends.org/) based architecture. This means that micro-frontends (which can also be thought of as plugins) can be developed independently by different teams and different deployments can use different plugins.
+For this reason the SciGateway frontend uses a [micro-frontend](https://micro-frontends.org/) based architecture. This means that micro-frontends (which can also be thought of as plugins) can be developed independently by different teams and different deployments can use different plugins.
 
 ## Containers
 The first point of contact for users will be the parent app, this will actually have very little functionality of it's own but instead will be responsible for pulling in plugins and mounting them. The parent app will also potentially have to direct traffic to other supporting services as well.
@@ -17,7 +17,7 @@ The first point of contact for users will be the parent app, this will actually 
 
 In order to avoid the CORS problem with different plugins and services being hosted on different machines then it will be important to put in some form of API gateway. This might range from a full API gateway solution like [Kong](https://konghq.com/kong/) or [Gravitee](https://gravitee.io), but also more simply a proxying Nginx server.
 
-Most of the functionality of the frontend will be contained in the plugins and hence it is not possible to outline what the system will do here. The primary functionality of the DAaaS frontend is to handle authentication and load plugins provided at the time of deployment.
+Most of the functionality of the frontend will be contained in the plugins and hence it is not possible to outline what the system will do here. The primary functionality of the SciGateway frontend is to handle authentication and load plugins provided at the time of deployment.
 
 
 
@@ -101,7 +101,7 @@ Reviewers should build the code and run the tests, they should also take note of
 
 ### Security
 
-The DAaaS frontend is only available to authorised users, as such it will need to implement a login capability (usually talking to a back-end web api to obtain an authorisation token but potentially using a redirect to an authorisation site and returning with a token). Therefore, the site should be hosted over https to ensure credentials are not transmitted in plain text.
+The SciGateway frontend is only available to authorised users, as such it will need to implement a login capability (usually talking to a back-end web api to obtain an authorisation token but potentially using a redirect to an authorisation site and returning with a token). Therefore, the site should be hosted over https to ensure credentials are not transmitted in plain text.
 
 As most of the functionality will be provided by the plugins (and the associated back-end services they communicate with), then it will be their responsibility to ensure they don't expose vulnerabilities (e.g. SQL/JS injection). The parent app will not be able to control what the plugin is capable of.
 
