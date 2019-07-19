@@ -10,13 +10,13 @@ Possible status values are `proposed`, `accepted`, `rejected`, `deprecated`, `su
 **Status:** accepted
 
 **Context:**
-There are multiple frontend technologies available; React, Vue or Angular - one of them needs to be chosen to write the DAaaS frontend and its plugins in.
+There are multiple frontend technologies available; React, Vue or Angular - one of them needs to be chosen to write the SciGateway frontend and its plugins in.
 
 **Decision:**
 React will be the chosen technology for the frontend as it is best suited to large scale apps, has the most community support and combines well with other technologies allowing it to stay current.
 
 **Consequences:**
-The DAaaS frontend and any plugins centrally developed will be developed using React.
+The SciGateway frontend and any plugins centrally developed will be developed using React.
 
 -----------
 
