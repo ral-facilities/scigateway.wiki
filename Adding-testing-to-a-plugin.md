@@ -69,7 +69,7 @@ npm install --save-dev cross-env start-server-and-test
 ```
 and add the following commands to the `scripts` section of `package.json`:
 ```
-"build:e2e": "cross-env GENERATE_SOURCEMAP=false react-scripts build",
+"build:e2e": "cross-env REACT_APP_E2E_TESTING=true GENERATE_SOURCEMAP=false react-scripts build",
 "e2e:serve": "npm run build:e2e && node ./server/e2e-test-server.js",
 "e2e:interactive": "start-server-and-test e2e:serve http://localhost:3000 cy:open",
 "e2e": "start-server-and-test e2e:serve http://localhost:3000 cy:run",
