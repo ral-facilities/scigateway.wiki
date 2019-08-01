@@ -29,3 +29,5 @@
 * Deployment
   * Deploying the root app
   * Deploying plugins
+* Plugins
+  * [`datagateway-table`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Table)
