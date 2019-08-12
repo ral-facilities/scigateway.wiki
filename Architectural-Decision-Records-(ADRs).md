@@ -178,3 +178,19 @@ Initially, the `reactour` library was suggested, but it was decided to use the `
 
 **Consequences:**
 The tour will internally use the `react-joyride` library.
+
+-----------
+
+### 11. `datagateway-table`: Use `react-virtualized` and Material-UI table UI components to create our own table component
+**Status:** accepted
+
+**Context:**
+We need to have a table component that can fulfil the various user stories we have. Multiple options were considered, see this page for more info: https://github.com/ral-facilities/daaas-frontend/wiki/Table-library-comparison
+
+**Decision:**
+It was decided that either bespoke libraries were either too immature or they lacked features in the non-commercial versions. The `react-virtualized` library provides helpers such as being able to evenly size columns and handle lazy loading of rows, as well as providing row virtualization, and the Material-UI library provides the visual components such as `TableCell` and `TableSortLabel` that provide the styling. This decision meant that we had to implement things ourselves, such as manually crafting filter components and adding support for row expansion, but the code complexity was low enough that rolling out our own solution was the best idea. It also the most flexible solution, as future features (e.g. column resizing) are always possible.
+
+**Consequences:**
+- The `react-virtualized` library is used for virtualization and other helpers
+- Material UI provides visual components
+- Added code complexity due to having to implement features ourselves
