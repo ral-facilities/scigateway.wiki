@@ -164,3 +164,17 @@ We will instead create an invisible link to the IDS and open it in a new tab. Th
 The user will be able to see if the download call failed.
 The error appears in a new tab and our application tab is left as it is.
 We disrupt the user experience by opening new tabs and showing errors in a new tab. This will be fixed in [datagateway-table#3](https://github.com/ral-facilities/datagateway-table/issues/3), which will then supersede this ADR.
+
+-----------
+
+### 10. Use [`react-joyride`](https://github.com/gilbarbara/react-joyride) library instead of [`reactour`](https://github.com/elrumordelaluz/reactour) for the user tour
+**Status:** accepted
+
+**Context:**
+We would like to provide a virtual "tour" of the app, where specific buttons/icons are highlighted and tooltips describe what the user can do.
+
+**Decision:**
+Initially, the `reactour` library was suggested, but it was decided to use the `react-joyride` library instead for two reasons: the first is that it is more popular and thus is more likely to be better maintained. The second reason is that it requires a peer dependency on `styled-components` - which is a styling solution we don't use and so would unnecessarily bloat the application. 
+
+**Consequences:**
+The tour will internally use the `react-joyride` library.
