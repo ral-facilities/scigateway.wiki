@@ -132,3 +132,37 @@ public componentDidCatch(error: Error | null): void {
 ```
 
 To read more about this see [React Error Boundaries](https://reactjs.org/docs/error-boundaries.html)
+
+### Loading your plugin in the parent application
+
+The parent application should now be able to load your plugin, but it currently won't link to it in the sidebar. To get it to do this, you need to send a message to the parent telling it to do so.
+
+In `index.tsx`, place the following code: (replacing capitalised values with your own settings)
+
+```
+document.dispatchEvent(
+  new CustomEvent('daaas-frontend', { 
+      detail: {
+          type: 'daaas:api:register_route',
+          payload: {
+              section: 'Test',
+              link: '/YOUR-PLUGIN-LOCATION',
+              plugin: 'YOUR-PLUGIN-NAME',
+              displayName: 'YOUR PLUGIN DISPLAY NAME',
+              order: 0,
+              helpText: 'A BRIEF DESCRIPTION THAT APPEARS IN THE USER TOUR WHEN YOUR PLUGIN IS HIGHLIGHTED IN THE SIDEBAR',
+          }
+      }
+  })
+);
+```
+
+Read more about messaging here: [Messaging](https://github.com/ral-facilities/daaas-frontend/wiki/Messaging)
+
+Finally, you need to build your plugin 
+
+```
+npm run build
+```
+
+and serve it so the parent application can load it - see [Setting-up-a-dev-environment#serving-the-plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment#serving-the-plugin) (remember to replace the `demo_plugin` name with your plugin name!)
