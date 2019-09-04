@@ -7,7 +7,7 @@ npm install --save-dev eslint@5.12.0 @typescript-eslint/parser @typescript-eslin
 npm install --save-dev prettier eslint-plugin-prettier eslint-config-prettier
 ```
 
-Add a `.eslintrc.js` file at the top level with the contents from the [.eslintrc.js](https://github.com/ral-facilities/daaas-frontend/blob/master/.eslintrc.js) in this code base.
+Add a `.eslintrc.js` file at the top level with the contents from the [.eslintrc.js](https://github.com/ral-facilities/daaas-frontend/blob/master/.eslintrc.js) in this code base. If it exists, remove the `"eslintConfig"` option from the `package.json` since this is unnecessary when an `.eslintrc.js` file is present.
 
 Add a `.prettierrc` file at the top level with the contents from the [.prettierrc](https://github.com/ral-facilities/daaas-frontend/blob/master/.prettierrc) in this code base
 
