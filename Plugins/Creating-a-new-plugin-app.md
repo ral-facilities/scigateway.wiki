@@ -166,3 +166,31 @@ npm run build
 ```
 
 and serve it so the parent application can load it - see [Setting-up-a-dev-environment#serving-the-plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment#serving-the-plugin) (remember to replace the `demo_plugin` name with your plugin name!)
+
+For ease of serving your plugin, you will probably want to set up a "build and serve" command like the `demo_plugin` has. To do this, you need to install a simple CLI server utility, `serve`
+
+```
+npm install --save-dev serve
+```
+(the `--save-dev` command saves the package as a development dependency)
+
+You can add a `serve:build` command to your `package.json` file under the `scripts` section:
+
+`package.json`
+```
+{
+  ...
+  "scripts": {
+    ...
+    "serve:build": "npm run build & serve -l 5001 build",
+  }
+}
+```
+
+This command can be called by running the following on the command line
+
+```
+npm run serve:build
+```
+
+and it will build your plugin and then serve the build output folder on port 5001.
