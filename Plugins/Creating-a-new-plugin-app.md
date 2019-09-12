@@ -55,12 +55,7 @@ module.exports = (webpackDevServerConfig, env, { paths }) => {
 }
 ```
 
-React scripts rewired has slightly older requirements for libraries and some may need to be downgraded; this will very much depend on the version of react-scripts-rewired at the time of making a plugin. Therefore, to work out what to downgrade run `npm run build` and see what fails due to a library version.
-
-For example, when run for the demo plugin then the following had to be downgraded:
-```
-npm install --save-dev babel-loader@8.0.4 eslint@5.6.0 webpack@4.19.1
-```
+React scripts rewired sometimes has slightly older requirements for libraries and some may need to be downgraded; this will very much depend on the version of react-scripts-rewired at the time of making a plugin. Therefore, to work out what to downgrade run `npm run build` and see what fails due to a library version.
 
 ### Adding Single-SPA hooks
 The parent app runs [Single-SPA](https://single-spa.js.org/) and so expects certain hooks to be able to load a plugin (i.e. a `bootstrap`, `mount` and `unmount` method).
