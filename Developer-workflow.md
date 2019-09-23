@@ -26,7 +26,7 @@
 
 - Stories move to the `Backlog` when they need to be done but not in the current sprint.
 
-- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `TopCAT Rewrite/DAaaS Frontend` **project** in the drop-downs on the right hand side of the issue description). If the issue is not intended to be worked on during the current sprint, then please move the issue to `Backlog`
+- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `TopCAT Rewrite/Scigateway` **project** in the drop-downs on the right hand side of the issue description). If the issue is not intended to be worked on during the current sprint, then please move the issue to `Backlog`
 
 - Stories move to `In Progress` when development work is started on them. A developer should be assigned to the issue at this point.
 
