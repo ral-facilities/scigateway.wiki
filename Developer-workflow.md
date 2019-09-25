@@ -26,7 +26,7 @@
 
 - Stories move to the `Backlog` when they need to be done but not in the current sprint.
 
-- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `TopCAT Rewrite/Scigateway` **project** in the drop-downs on the right hand side of the issue description). If the issue is not intended to be worked on during the current sprint, then please move the issue to `Backlog`
+- Stories start in `To do` when they are first created (note that when creating a new issue you must add it to `SciGateway/DataGateway` **project** in the drop-downs on the right hand side of the issue description). If the issue is not intended to be worked on during the current sprint, then please move the issue to `Backlog`
 
 - Stories move to `In Progress` when development work is started on them. A developer should be assigned to the issue at this point.
 
@@ -73,7 +73,7 @@ When a branch is ready to be merged back in then you should create a pull reques
 
 Generally the `PULL_REQUEST.md` template in the `.github` folder provides a lot of this structure and you just need to fill in the parts of the template.
 
-**If this is your first time reviewing then you will need a development environment set up first, see** [Setting up a Development Environment](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment)
+**If this is your first time reviewing then you will need a development environment set up first, see** [Setting up a Development Environment](https://github.com/ral-facilities/scigateway/wiki/Setting-up-a-dev-environment)
 
 Before approving, a reviewer should:
 
