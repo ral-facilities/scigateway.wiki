@@ -1,8 +1,8 @@
 ## Project Overview
-Project Test Plan (PTP) covers the Development, System, Acceptance, and Production Deployment test strategy for DAaaS frontend, which relates to all project phases. This document provides high-level insight into the testing performed in the different layers of the system and explains the practice followed by the project team from the early project days to interim deployment, UAT and Production release. However, as the project progress, aspects of the Test Plan will be updated as and when the project scope change.
+Project Test Plan (PTP) covers the Development, System, Acceptance, and Production Deployment test strategy for the Scigateway frontend, which relates to all project phases. This document provides high-level insight into the testing performed in the different layers of the system and explains the practice followed by the project team from the early project days to interim deployment, UAT and Production release. However, as the project progress, aspects of the Test Plan will be updated as and when the project scope change.
 
 ### Project and Business Objective
-Data Analytics as a Service (DAaaS) frontend project is a new GUI platform for an existing system. The objective is to select libraries and frameworks to support the creation of a library of software components that can be used to create specialist GUIs for different aspects of DAaaS. 
+The Scigateway project is a new GUI platform for an existing system. The objective is to select libraries and frameworks to support the creation of a library of software components that can be used to create specialist GUIs for different aspects of Scigateway. 
 
 ------------------
 ## Project Test Strategy
@@ -42,7 +42,7 @@ Test scenarios will be developed for all the stories planned in the release eith
 
 ### Quality requirements testing
 #### Scalability
-Performance and scalability assessment will be performed throughout the development phase along with functional requirements testing to ensure DAaaS frontend perform well under the expected workload. System ‘Response time’ will be tested on all WebAPI endpoints with production like data. Performance testing will be a shared responsibility between the project tester and developers. [Taurus](https://gettaurus.org/) may be used to measure the WebAPI endpoints response time. [SiteSpeed](https://www.sitespeed.io/) may be used to measure the web page load time.
+Performance and scalability assessment will be performed throughout the development phase along with functional requirements testing to ensure the Scigateway performs well under the expected workload. System ‘Response time’ will be tested on all WebAPI endpoints with production like data. Performance testing will be a shared responsibility between the project tester and developers. [Taurus](https://gettaurus.org/) may be used to measure the WebAPI endpoints response time. [SiteSpeed](https://www.sitespeed.io/) may be used to measure the web page load time.
 
 #### Security
 Functional requirements security like authentication, user access role, data confidence and similar will be in testing scope. In addition to that, [OWASP ASVS](https://github.com/OWASP/ASVS/blob/master/4.0/OWASP%20Application%20Security%20Verification%20Standard%204.0-en.pdf) Level 1 recommendations, which are in-line with the project requirements scope, will be assessed.
