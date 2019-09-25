@@ -3,7 +3,7 @@ Welcome to the SciGateway wiki!
 SciGateway is the parent React application for different micro-front ends with more specific functionality. 
 
 The relevant Github repositories are:
-- SciGateway - parent application: https://github.com/ral-facilities/daaas-frontend
+- SciGateway - parent application: https://github.com/ral-facilities/scigateway
 - Demo Plugin: https://github.com/ral-facilities/daaas-frontend-demo-plugin
 - DataGateway User Stories: https://github.com/ral-facilities/datagateway-userstories
 - DataGateway table plugin:https://github.com/ral-facilities/datagateway-table
