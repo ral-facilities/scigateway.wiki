@@ -1,5 +1,5 @@
 ## Required Tools
-To develop the DAaaS frontend you will need the following tools:
+To develop the Scigateway you will need the following tools:
 - Node.js (https://nodejs.org/en/) - (LTS version at the time of writing is 10.15.3)
 - NPM (comes with the node.js installation - 6.4.1 bundled with node 10.15.3)
 - An IDE for developing with JavaScript (VS Code is a good cross-platform suggestion)
@@ -26,7 +26,7 @@ Feel free to add any other learning resources you find useful to this section.
 
 First of all you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
 ```
-git clone https://github.com/ral-facilities/daaas-frontend.git
+git clone https://github.com/ral-facilities/scigateway.git
 ```
 You then need to install the dependencies with 
 ```
@@ -63,12 +63,12 @@ If you want to use your own settings file then use `settings.example.json` as an
 
 There are also other sections:
 - `features`: turn specific features of the site on or off
-- `ui-strings`: where to find file that details the strings the UI will use for text - see [/public/res/default.json](https://github.com/ral-facilities/daaas-frontend/blob/master/public/res/default.json) for the defaults
+- `ui-strings`: where to find file that details the strings the UI will use for text - see [/public/res/default.json](https://github.com/ral-facilities/scigateway/blob/master/public/res/default.json) for the defaults
 - `auth-provider`: what authentication provider to use 
   - `jwt`: run your own auth server which accepts "username" and "password" as valid credentials
   - `github`: use github account to sign in via redirect
 - `help-tour-steps`: an array of objects with a CSS selector as the `target` and the text to display in the tooltip as the `content` e.g. `{target: "#my-tour-step", content: "This is my tour step!"}`
-- `ga-tracking-id`: The google analytics tracking ID to use - see the [Analytics](https://github.com/ral-facilities/daaas-frontend/wiki/Analytics) page for info on how to find this
+- `ga-tracking-id`: The google analytics tracking ID to use - see the [Analytics](https://github.com/ral-facilities/scigateway/wiki/Analytics) page for info on how to find this
 
 ### Starting the site
 The site can then be started in development mode using
@@ -105,7 +105,7 @@ However, this doesn't build the plugin in such a way that the parent application
 npm run build
 ```
 
-To learn more about what this is doing, read [Creating a new plugin app](https://github.com/ral-facilities/daaas-frontend/wiki/Creating-a-new-plugin-app)
+To learn more about what this is doing, read [Creating a new plugin app](https://github.com/ral-facilities/scigateway/wiki/Creating-a-new-plugin-app)
 
 ### Serving the plugin
 
