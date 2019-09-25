@@ -1,10 +1,10 @@
 # API Gateways
 
-The DAaaS frontend will need to get plugins and API requests from several locations, to avoid the [CORS problem](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) we need to use an API gateway
+The Scigateway will need to get plugins and API requests from several locations, to avoid the [CORS problem](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) we need to use an API gateway
 
 ## The Problem
 
-The DaaaS application will route requests from the main application page to plugin UI elements and the plugin backend services, all of which may be hosted in different networks.
+The Scigateway application will route requests from the main application page to plugin UI elements and the plugin backend services, all of which may be hosted in different networks.
 
 ## Kong
 
