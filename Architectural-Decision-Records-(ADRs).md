@@ -94,22 +94,22 @@ All UI plugins must include a set of hooks defined in the single-spa model:
 **Status:** accepted
 
 **Context:**
-Messages are shared between plugins and the parent application via `CustomEvent`s with `typeArg` of `daaas-frontend`. The action wrapped by this event is dispatched as a redux action in the parent app, and if the broadcast property is set, in any other plugin that is listening.
+Messages are shared between plugins and the parent application via `CustomEvent`s with `typeArg` of `scigateway`. The action wrapped by this event is dispatched as a redux action in the parent app, and if the broadcast property is set, in any other plugin that is listening.
 
 The redux action triggered uses the `action.type` attribute of the event payload.
 
 There is the potential for name clashes between actions defined in plugins for internal use, for consumption by external plugins or by the parent app.
 
 **Decision:**
-We have decided that all event actions must adhere to a namespace pattern: `<plugin_name|daaas>[:api]:<action_name>`.
-- The core API of the parent application will be defined through `daaas:api` actions.
+We have decided that all event actions must adhere to a namespace pattern: `<plugin_name|scigateway>[:api]:<action_name>`.
+- The core API of the parent application will be defined through `scigateway:api` actions.
 - The public API of any plugin must include the `:api` element.
 - All plugins must be uniquely named.
 - Event names will be `underscore_separated_words`
 
 Examples include:
-- `daaas:api:register_route` : plugin registration action, published by the parent app for use by all plugins
-- `daaas:toggle_drawer` : internal parent application redux event
+- `scigateway:api:register_route` : plugin registration action, published by the parent app for use by all plugins
+- `scigateway:toggle_drawer` : internal parent application redux event
 - `plugin1:api:request` : public action owned by `plugin1`
 - `plugin1:process_action` : private redux action for `plugin1`
 
@@ -185,7 +185,7 @@ The tour will internally use the `react-joyride` library.
 **Status:** accepted
 
 **Context:**
-We need to have a table component that can fulfil the various user stories we have. Multiple options were considered, see this page for more info: https://github.com/ral-facilities/daaas-frontend/wiki/Table-library-comparison
+We need to have a table component that can fulfil the various user stories we have. Multiple options were considered, see this page for more info: https://github.com/ral-facilities/scigateway/wiki/Table-library-comparison
 
 **Decision:**
 It was decided that either bespoke libraries were either too immature or they lacked features in the non-commercial versions. The `react-virtualized` library provides helpers such as being able to evenly size columns and handle lazy loading of rows, as well as providing row virtualization, and the Material-UI library provides the visual components such as `TableCell` and `TableSortLabel` that provide the styling. This decision meant that we had to implement things ourselves, such as manually crafting filter components and adding support for row expansion, but the code complexity was low enough that rolling out our own solution was the best idea. It also the most flexible solution, as future features (e.g. column resizing) are always possible.
