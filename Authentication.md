@@ -1,6 +1,6 @@
 # Authentication
 
-The authorisation of the parent application is handled by creating a new authentication provider that extends the abstract class `BaseAuthProvider` defined at `src/authentication/baseAuthProvider.tsx`. Additionally, the parent app should be also modified so that it recognises the new provider by editing `handleAuthProviderUpdate` in `daaas.reducer` so that it is able to recognise a value for `auth-provider` in `public/settings.json` that matches your new auth provider.
+The authorisation of the parent application is handled by creating a new authentication provider that extends the abstract class `BaseAuthProvider` defined at `src/authentication/baseAuthProvider.tsx`. Additionally, the parent app should be also modified so that it recognises the new provider by editing `handleAuthProviderUpdate` in `scigateway.reducer` so that it is able to recognise a value for `auth-provider` in `public/settings.json` that matches your new auth provider.
 
 ## BaseAuthProvider
 
@@ -10,7 +10,7 @@ There is a `LoadingAuthProvider` which is only used when the app is loading to r
 
 ## Tokens
 
-Tokens are currently stored in local storage under `daaas:token`. We want to change this to be stored as a cookie instead.
+Tokens are currently stored in local storage under `scigateway:token`. We want to change this to be stored as a cookie instead.
 
 ## Authentication server
 
