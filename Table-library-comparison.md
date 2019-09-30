@@ -33,7 +33,7 @@ Others to consider:
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Uses material-ui for styling so uniform look                                                                            | Doesn't perform virtualization or lazy loading, so performance may be an issue and we are forced to use pagination |
 | Implements a lot of features we need e.g. sorting, filtering, expandable rows, row actions already, so reduced dev time | Doesn't allow for custom filters so we have to modify source code to get date filter                               |
-| Reccomended by material-ui docs                                                                                         | Hard to get access to data cycle so I don't see how we can implement async loading of sizes                        |
+| Recommended by material-ui docs                                                                                         | Hard to get access to data cycle so I don't see how we can implement async loading of sizes                        |
 |                                                                                                                         | Small library with not a huge amount of effort being spent towards development of the library                      |
 
 VERDICT: I don't think we can use due to it not being possible to interact deeply enough with the table's API for storing its data
@@ -45,7 +45,7 @@ VERDICT: I don't think we can use due to it not being possible to interact deepl
 | Ultimate flexibility since we are just using the table for virtualization + lazy loading + autosizing, and using material-ui for display - we have total control of our own data fetching cycle and what filters we implement | Double edged sword since we have to implement all this stuff ourselves                           |
 | Easy to use your own visual components, so we can use material-ui with it easily                                                                                                                                              | We have to style things ourselves a lot more to make things look correct (see demo for examples) |
 | Very popular library for virtualization, so performs well and has good developer support and large community                                                                                                                  |                                                                                                  |
-| Reccomended by material-ui docs                                                                                                                                                                                               |                                                                                                  |
+| Recommended by material-ui docs                                                                                                                                                                                               |                                                                                                  |
 
 VERDICT: good choice, but more effort on ourselves to put in the features we want, but we won't get package bloat due to features we don't use
 
