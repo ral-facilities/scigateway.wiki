@@ -124,6 +124,26 @@ You should then write tests using the `Jest` test framework and `Enzyme`, if you
      expect(testStore.getActions()[0]).toEqual(action());
    });
 
+#### What to do when snapshot tests fail
+
+When snapshots fail, that means that the underlying DOM structure of your component has changed. You need to confirm that this change was intended, e.g. you added a new component or property or something, or if it is something you didn't intend then you need to figure out why it changed and fix the issue (if it is an issue - sometimes the underlying structure changed due to changes in Material UI or another library and you can just update snapshots).
+
+To update all failing snapshots, run:
+
+```
+npm test -- -u
+```
+
+and commit the changes.
+
+To interactively change snapshots i.e go through one by one and accept and reject changes, then enter test watch mode:
+
+```
+npm run test:watch
+```
+
+Then bring up the watch menu by pressing `w` to see all your options and then press `i` to select the interactive snapshot update mode.
+
 ### End-to-end (e2e) tests
 
 When a new user story thought to have been completed, then before it can be marked as complete an e2e test should be created. Also, if there is a part of a component that cannot be tested by an unit test, then writing an e2e test for that test case is also advised.
