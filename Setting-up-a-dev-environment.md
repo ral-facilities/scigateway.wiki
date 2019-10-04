@@ -8,6 +8,23 @@ Installation instructions are available on the sites for each tool and depend on
 
 Note: if installing Node.js on Linux machines please read https://nodejs.org/en/download/package-manager/ as these detail how to ensure you are able to get the most recent version of Node.js on your machine, rather than an old version in the default package.
 
+## Helpful tools
+
+- React Dev Tools extension: [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en) [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/react-devtools/)
+- Redux Dev Tools extension: http://extension.remotedev.io/
+- Useful VSCode extensions:
+  - JavaScript development:
+    - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) - displays eslint errors in the editor
+    - [npm Intellisense](https://marketplace.visualstudio.com/items?itemName=christian-kohler.npm-intellisense) - autocompletes npm import statements
+    - [npm](https://marketplace.visualstudio.com/items?itemName=eg2.vscode-npm-script) - validates that dependencies are installed and adds NPM commands to command pallete
+    - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - can format files using Prettier - I have it set to format on save ;)
+  - Git:
+    - [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - enhances VSCode git support
+  - General:
+    - [Code Coverage](https://marketplace.visualstudio.com/items?itemName=markis.code-coverage) - highlights uncovered lines of code in the editor
+
+Feel free to add any other helpful tools to this list :)
+
 ## New developer tutorials
 
 Here's a list of useful tutorials to help new developers learn the technologies required:
