@@ -75,8 +75,6 @@ function domElementGetter(): HTMLElement {
   let el = document.getElementById('demo_plugin');
   if (!el) {
     el = document.createElement('div');
-    el.id = 'demo_plugin';
-    document.body.appendChild(el);
   }
 
   return el;
