@@ -27,7 +27,7 @@
   * [Messaging](https://github.com/ral-facilities/daaas-frontend/wiki/Messaging)
   * [Analytics](https://github.com/ral-facilities/daaas-frontend/wiki/Analytics)
 * Deployment
-  * Deploying the root app
+  * [Deploying SciGateway](https://github.com/ral-facilities/daaas-frontend/wiki/Deploying-SciGateway)
   * Deploying plugins
 * Plugins
   * [`datagateway-table`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Table)
