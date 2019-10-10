@@ -29,5 +29,6 @@
 * Deployment
   * [Deploying SciGateway](https://github.com/ral-facilities/daaas-frontend/wiki/Deploying-SciGateway)
   * Deploying plugins
+    * [Deploying Datagateway](https://github.com/ral-facilities/daaas-frontend/wiki/Deploying-Datagateway)
 * Plugins
   * [`datagateway-table`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Table)
