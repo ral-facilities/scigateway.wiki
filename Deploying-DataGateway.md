@@ -104,6 +104,7 @@ git clone https://github.com/ral-facilities/datagateway-api.git
 
 `/etc/httpd/conf.d/datagateway-api.conf`
 ```
+Listen 5000
 <VirtualHost *:5000>
      ServerName http://scigateway-preprod.esc.rl.ac.uk
 
