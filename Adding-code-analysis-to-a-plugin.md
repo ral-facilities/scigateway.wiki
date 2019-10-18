@@ -14,21 +14,26 @@ Add a `.eslintrc.js` file at the top level with the contents from the [.eslintrc
 Add a `.prettierrc` file at the top level with the contents from the [.prettierrc](https://github.com/ral-facilities/daaas-frontend/blob/master/.prettierrc) in this code base
 
 ### Integrating the code analysis in to a pre-commit hook
-Install Husky
+Install Husky (unless you're developing for datagateway, then just install and add the lint-staged sections)
 ```
 npm install --save-dev husky lint-staged
 ```
+OR (datagateway)
+```
+npm install --save-dev lint-staged
+```
+
 then update `package.json` with the following sections
 ```
   "lint-staged": {
     "src/**/*.{tsx,js,jsx,json}": [
-      "eslint --fix",
-      "prettier --config .prettierrc --write",
+      "eslint --max-warnings=0 --ext=tsx --ext=ts --ext=js --ext=jsx  --fix",
+      "prettier --write",
       "git add"
     ],
     "cypress/**/*.{tsx,js,jsx}": [
-      "eslint --fix",
-      "prettier --config .prettierrc --write",
+      "eslint --max-warnings=0 --ext=tsx --ext=ts --ext=js --ext=jsx  --fix",
+      "prettier --write",
       "git add"
     ]
   },
@@ -38,6 +43,8 @@ then update `package.json` with the following sections
     }
   },
 ```
+(again, remove the husky section if you're developing for datagateway - this controls husky at the top level)
+
 ### Running code analysis from npm scripts
 Add a new line to the `scripts` section of `package.json`:
 ```
