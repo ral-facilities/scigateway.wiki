@@ -87,6 +87,27 @@ const reactLifecycles = singleSpaReact({
   domElementGetter,
 });
 
+const render = (): void => {
+  let el = document.getElementById('demo_plugin');
+  // attempt to re-render the plugin if the corresponding div is present
+  if (el) {
+    ReactDOM.render(<App />, document.getElementById('demo_plugin'));
+  }
+};
+
+window.addEventListener('single-spa:routing-event', () => {
+  // attempt to re-render the plugin if the route has changed
+  render();
+});
+
+document.addEventListener('scigateway', e => {
+  // attempt to re-render the plugin if scigateway tells us to
+  const action = (e as CustomEvent).detail;
+  if (action.type === 'scigateway:api:plugin_rerender') {
+    render();
+  }
+});
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Single-SPA bootstrap methods have no idea what type of inputs may be
 // pushed down from the parent app
@@ -106,7 +127,7 @@ export function unmount(props: any): Promise<void> {
 where `demo_plugin` should be swapped for the name of your plugin. Normally, as part of the library we would also want to remove the `ReactDOM.render(...)` line in `index.tsx` but we still want to be able to develop the plugin locally and in isolation, therefore we should only render to the screen if in development mode:
 ```
 if (process.env.NODE_ENV === `development`) {
-  ReactDOM.render(<App />, document.getElementById('demo_plugin'));
+  render();
 }
 ```
 This also means updating the line with `<div id="root"></div>` in `index.html` to 
