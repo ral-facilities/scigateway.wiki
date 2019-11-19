@@ -33,7 +33,7 @@ Here's a list of useful tutorials to help new developers learn the technologies 
 - ES6 Javascript: [The ES6 Guide](https://flaviocopes.com/es6/)
 - React: [Official Tutorial](https://reactjs.org/tutorial/tutorial.html), [codecademy](https://www.codecademy.com/learn/react-101), [React Handbook](https://flaviocopes.com/page/ebooks/)
 - Redux: [Official Tutorial](https://redux.js.org/basics/basic-tutorial)
-- Typescript: [TypeScript Book](https://basarat.gitbooks.io/typescript/content/docs/getting-started.html)
+- Typescript: [TypeScript Book](https://basarat.gitbooks.io/typescript/content/)
 - Typescript with React + Redux: [React & Redux in TypeScript - Static Typing Guide](https://github.com/piotrwitek/react-redux-typescript-guide/blob/master/README.md)
 
 Feel free to add any other learning resources you find useful to this section.
