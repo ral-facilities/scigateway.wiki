@@ -88,7 +88,7 @@ This sets up Apache on port 5001, and tells it to serve the contents of `/var/ww
 
 ### 4. Copy contents of `settings.json` to `/var/www/html/settings.json`
 
-Currently, datagateway-table expects the settings file to be in the web root, but SciGateway settings file is stored there. For now, copying in the contents of datagateway-table's settings file into SciGateway's is sufficient to get it working. Ensure that api url points to `scigateway-preprod.esc.rl.ac.uk:5001`
+Currently, datagateway-table expects the settings file to be in the web root, but SciGateway settings file is stored there. For now, copying in the contents of datagateway-table's settings file into SciGateway's is sufficient to get it working. Ensure that api url points to `scigateway-preprod.esc.rl.ac.uk:5000`
 
 ## Deploying datagateway-api
 
