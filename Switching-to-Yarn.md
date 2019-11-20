@@ -4,7 +4,7 @@ However, hoisting is not natively supported by `npm`. Lerna attempts to solve th
 
 One solution to this is to just hoist using lerna and npm anyway, and deal with any problems that arise in the future. This is needed due to Material-UI needing to be hoisted and this doesn't work with selective hoisting (the current used strategy).
 
-Another solution is to instead switch package managers and use `yarn` instead of `npm`. [Yarn](https://yarnpkg.com/lang/en/) is an alternative to npm that is developed by Facebook. The motivation for switching is that yarn has a feature called "workspaces" which is effectively built in support for monorepo structures and hoisting with dependable lockfiles.
+Another solution is to instead switch package managers and use `yarn` instead of `npm`. [Yarn](https://yarnpkg.com/lang/en/) is an alternative to npm that is developed by Facebook. The motivation for switching is that yarn has a feature called ["workspaces"](https://yarnpkg.com/lang/en/docs/workspaces/) which is effectively built in support for monorepo structures and hoisting with dependable lockfiles.
 
 #### Yarn pros:
 - Natively supports workspaces, nicely solving our problem
