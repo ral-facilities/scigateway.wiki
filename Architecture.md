@@ -1,6 +1,7 @@
 ## Context
-The SciGateway frontend provides an interface for users to talk to multiple systems that are a part of DAaaS;
-- it allows users to explore their data in ICAT
+The SciGateway frontend provides an interface for users to talk to multiple systems accessing data and compute resources for large science facilities, including:
+- it allows users to explore their data 
+- it allows users to explore open data
 - ask for new virtual machines via the virtual machine manager
 - interact with third party systems for logging in.
 
