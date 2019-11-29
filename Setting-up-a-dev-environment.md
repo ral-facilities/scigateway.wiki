@@ -69,7 +69,7 @@ The parent app also needs a `settings.json` file in the `public` folder, this te
     }
   ],
    "ui-strings": "/res/default.json",
-   "auth-provider": "jwt",
+   "auth-provider": "jwt"
 }
 ```
 
