@@ -11,7 +11,7 @@ The relevant Github repositories are:
 
 The figure below shows the relationships between these repositories:
 
-![SciGateway Repositories](https://github.com/ral-facilities/datagateway-userstories/blob/master/img/scigateway.jpg)
+![SciGateway Repositories](https://github.com/ral-facilities/datagateway-userstories/blob/master/img/SciGateway-architecture.jpg)
 
 For further information, please see the Wiki Pages to the right.
 
