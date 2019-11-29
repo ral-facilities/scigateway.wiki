@@ -56,7 +56,7 @@ When switching branches you may need to run `npm install` if the branch you are 
 If you get errors about dependencies not being met, especially after switching branches, then this may be due to npm having mismatching versions and getting stuck and unable to upgrade. This can usually be fixed by deleting the `node_modules` folder and running `npm install` freshly (warning: reinstalling all dependencies will take a little while!)
 
 ### Parent app settings
-The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). Below is a minimal example to get you started.
+The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). Below is a `settings.example.json` found in the `public` folder to get you started.
 
 ```
 {
