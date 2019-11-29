@@ -56,46 +56,21 @@ When switching branches you may need to run `npm install` if the branch you are 
 If you get errors about dependencies not being met, especially after switching branches, then this may be due to npm having mismatching versions and getting stuck and unable to upgrade. This can usually be fixed by deleting the `node_modules` folder and running `npm install` freshly (warning: reinstalling all dependencies will take a little while!)
 
 ### Parent app settings
-The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). Below is a `settings.example.json` found in the `public` folder to get you started.
+The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). You can use `settings.example.json` in the `public` folder or the minimal example below to create a `settings.json` to place in the `public` folder to get you started.
 
 ```
 {
-  "title": "a cool title",
-  "features": {
-    "showContactButton": true
-  },
-  "plugins": [
-    {
+   "plugins": [
+     {
       "name": "demo_plugin",
       "src": "http://localhost:5001/main.js",
       "enable": false,
       "location": "main"
-    }
-  ],
-  "help-tour-steps": [
-    {
-      "target": ".tour-title",
-      "content": "Hello, and welcome to the SciGateway! This tour will show you the important features of the app!"
-    },
-    {
-      "target": ".tour-user-profile",
-      "content": "Click here to sign in if you're not logged in, or sign out or manage your account if you are logged in"
-    },
-    {
-      "target": ".tour-notifications",
-      "content": "Click here to see any notifications you have"
-    },
-    {
-      "target": ".tour-contact",
-      "content": "Click here to contact the support team with any issues or feedback"
-    },
-    {
-      "target": ".tour-nav-menu",
-      "content": "Click here to open the navigation menu"
-    }
-  ],
-  "ui-strings": "res/default.json",
-  "auth-provider": "jwt"
+     }
+   ],
+   "help-tour-steps": [],
+   "ui-strings": "/res/default.json",
+   "auth-provider": "jwt"
 }
 ```
 
@@ -177,7 +152,7 @@ As an example `dev-plugin-settings.json`:
 ```
 
 **IMPORTANT**
-Either method you choose, you will need to update the parent app's `public/settings.json` file to tell it where to find the plugin. If you used the example `settings.json` file - you merely need to switch `enable` from `false` to `true`.
+Either method you choose, you will need to update the parent app's `public/settings.json` file to tell it where to find the plugin. If you used the minimal example `settings.json` file - you merely need to switch `enable` from `false` to `true`.
 
 ## Common commands
 Here is a list of common commands used in development and a short description of what they do
