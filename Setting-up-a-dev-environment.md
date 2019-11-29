@@ -177,7 +177,7 @@ As an example `dev-plugin-settings.json`:
 ```
 
 **IMPORTANT**
-Either method you choose, you will need to update the parent app's `public/settings.json` file to tell it where to find the plugin. If you used the minimal example `settings.json` file - you merely need to switch `enable` from `false` to `true`.
+Either method you choose, you will need to update the parent app's `public/settings.json` file to tell it where to find the plugin. If you used the example `settings.json` file - you merely need to switch `enable` from `false` to `true`.
 
 ## Common commands
 Here is a list of common commands used in development and a short description of what they do
