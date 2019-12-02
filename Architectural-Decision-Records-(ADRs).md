@@ -194,3 +194,24 @@ It was decided that either bespoke libraries were either too immature or they la
 - The `react-virtualized` library is used for virtualization and other helpers
 - Material UI provides visual components
 - Added code complexity due to having to implement features ourselves
+
+-----------
+
+### 12. `datagateway-table`: Implement our own custom breadcrumb trail component and settings
+**Status:** accepted
+
+**Context:**
+We need to have a breadcrumb trail component above the table component, similar to TopCAT, so that the user can track the hierarchy of data in the table as they browse. This component should also be able to be customised for different facilities with regard to the data it can display.
+
+**Decision:**
+It was decided that a custom component (`PageBreadcrumbs`) would be developed to customise the information available to the user via a breadcrumb trail above the existing `TableView` component. The `Breadcrumbs` React component provided by Material UI was initially used as a starting point for development, however, this was dropped later due to ease of styling the custom component. 
+
+This decision meant that the custom component has a custom way of managing it's internal state and the breadcrumb information it stores about the current page and the pages visited before. It also incorporates the information available via the browser's location in addition with further data from the API. Information displayed from the API can also be customised via breadcrumb settings which can be specified by the application.
+  
+This adds further complexity in handling and processing information within the custom component, but provides a working breadcrumb trail as per requirements.
+
+**Consequences:**
+- A component which meets the requirements and provides settings customised to facilities,
+- Added code complexity as the component is implemented ourselves,
+- Custom styling of the component which does not adhere to the general theme,
+- Does not use the `Breadcrumbs` component provided by Material UI (the component can be altered to use this in the future).
