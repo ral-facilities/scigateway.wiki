@@ -77,17 +77,17 @@ This is a custom component which displays a custom breadcrumb trail where specif
 
 ## Breadcrumb settings
 
-The breadcrumb trail is created via the entities that are available in the current path. Entities i.e. investigation, proposal, dataset etc. and their related entity IDs are queried with the API to return with required information. 
+The breadcrumb trail is created via the entities that are available in the current path. Entities i.e. "investigation", "proposal", "dataset" etc. and their related entity IDs are queried with the API to return with required information. 
 
 The default breadcrumb display entry is from the queried `TITLE` attribute in the return data from the API. This is `NAME` for investigation entities by default. The component provides an option to customise what fields should be returned from the API by specifying settings which override the default ones.
 
-These settings need to be specified in the `datagateway-table-settings.json` file under the key of `breadcrumbs`. Inside the `breadcrumbs` object within the JSON file, objects entries which correspond to their entity names can be provided to override those queries in the breadcrumbs component. As an example, an entry of `investigation` can be specified to override every instance the investigation entity is queried with the API (before generating the breadcrumb trail).
+These settings need to be specified in the `datagateway-table-settings.json` file under the key of `breadcrumbs`. Inside the `breadcrumbs` object within the JSON file, objects entries which correspond to their entity names can be provided to override those queries in the breadcrumbs component. As an example, an entry of "investigation" can be specified to override every instance the "investigation" entity is queried with the API (before generating the breadcrumb trail).
 
 Within the these entity entries, there are specific properties that can be provided to specify what information to query from the API. These properties are:
 
 * `replaceEntityField` (mandatory):
-	* Specify the attribute from the API query to return i.e. TITLE, NAME, VISIT_ID etc.
-	* E.g. To display value of NAME in the breadcrumb trail for instance of investigation:
+	* Specify the attribute from the API query to return i.e. `TITLE`, `NAME`, `VISIT_ID` etc.
+	* E.g. To display value of `NAME` in the breadcrumb trail for instance of "investigation":
 		```json
 		...
 		"breadcrumbs": {
@@ -114,7 +114,7 @@ Within the these entity entries, there are specific properties that can be provi
 
 * `parentEntity` (optional):
 	* This property works as a conditional setting within the breadcrumb component and will only be in effect when the entity that is referenced by this property is present in the path of the page.
-	* E.g. If you want instances of investigation in the breadcrumb trail to show the VISIT_ID data returned from the API. Using the previous example:
+	* E.g. If you want instances of "investigation" in the breadcrumb trail to show the `VISIT_ID` data returned from the API. Using the previous example:
 		```json
 		...
 		"breadcrumbs": {
@@ -129,7 +129,7 @@ Within the these entity entries, there are specific properties that can be provi
 		}
 		...
 		```
-		* **Explanation**: Like in the previous example, any instance of "proposal" in the path will be queried as the "investigation" entity and will return the "TITLE" data from the API. When an "investigation" is encountered in the path it will only query the API to fetch "VISIT_ID" if proposal is in the path as well, otherwise it will default to querying the "NAME" attribute.
-		* The likelihood of having this setting in place is rare but it is useful if you want to deliver multiple custom views across various tables.
+		* **Explanation**: Like in the previous example, any instance of "proposal" in the path will be queried as the "investigation" entity and will return the `TITLE` data from the API. When an "investigation" is encountered in the path it will only query the API to fetch `VISIT_ID` if "proposal" is in the path as well, otherwise it will default to querying the `NAME` attribute.
+		* The likelihood of having this setting in place is rare, but it is useful if you want to deliver multiple custom views across various tables in datagateway.
 
-The final example, shown for proposal, is the default setting that is found for the breadcrumbs component in the `datagateway-table-settings.json` file.
+The final example, shown for the `parentEntity` property, is the default setting that is found for the breadcrumbs component in the `datagateway-table-settings.json` file.
