@@ -3,6 +3,7 @@ To develop the Scigateway you will need the following tools:
 - Node.js (https://nodejs.org/en/) - (LTS version at the time of writing is 10.15.3)
 - NPM (comes with the node.js installation - 6.4.1 bundled with node 10.15.3)
 - An IDE for developing with JavaScript (VS Code is a good cross-platform suggestion)
+- If you're developing for DataGateway, you'll need to install [Yarn](https://yarnpkg.com/lang/en/docs/install/)
 
 Installation instructions are available on the sites for each tool and depend on your operating system, e.g. node can be installed as an msi on a windows machine
 
