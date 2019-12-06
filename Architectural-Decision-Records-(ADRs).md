@@ -215,3 +215,19 @@ This adds further complexity in handling and processing information within the c
 - Added code complexity as the component is implemented ourselves,
 - Custom styling of the component which does not adhere to the general theme,
 - Does not use the `Breadcrumbs` component provided by Material UI (the component can be altered to use this in the future).
+
+-----------
+
+### 13. `DataGateway`: Switch to Yarn instead of NPM for package management
+**Status:** accepted
+
+**Context:**
+See [Switching to Yarn](https://github.com/ral-facilities/scigateway/wiki/Switching-to-Yarn)
+
+**Decision:**
+It was decided that the pros outweighed the cons and the native support for monorepo package installation with Yarn Workspaces motivated the switch. In the future, we can switch back to npm - we would just need to add in the lockfiles + lerna bootstrap configuration again + update the READMEs + package.json commands.
+
+**Consequences:**
+- `datagateway` now maintains a `yarn.lock` file instead of `package-lock.json` files
+- `datagateway` now assumes yarn is installed when running `package.json` scripts
+- `datagateway` uses Yarn Workspaces to handle it's monorepo structure and linking packages together
