@@ -1,6 +1,6 @@
 # Analytics
 
-`Scigateway` uses Google Analytics to track page views and user events. To do so, it uses the `react-ga` library.
+`Scigateway` uses Google Analytics to track page views and user events. To do so, it uses the [`react-ga` library](https://github.com/react-ga/react-ga).
 
 You need to supply a Google Analytics (GA) tracking ID for the site to be able to send data to your GA account. This can be done via going to `analytics.google.com`, and clicking on the cog in the bottom left to get to the Admin page. Clicking on `Property > Property Settings` should display the tracking ID at the top of the page - it is in the format `UA-XXXXXXX-X` where X are numbers.
 
