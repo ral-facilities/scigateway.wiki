@@ -4,11 +4,11 @@ In order for plugins to be able to communicate to the parent app and other plugi
 
 ## Messages that will be sent by parent app to plugins
 
-- `daaas:api:plugin_rerender`: the parent app requests that the plugin rerender itself e.g. the sidebar has been opened/closed and so the plugin needs to recalculate
+- `scigateway:api:plugin_rerender`: the parent app requests that the plugin rerender itself e.g. the sidebar has been opened/closed and so the plugin needs to recalculate
 
 ## Messages that plugins can send to the parent app
 
-- `daaas:api:register_route`: used to register a link in the sidebar menu, it takes a payload of
+- `scigateway:api:register_route`: used to register a link in the sidebar menu, it takes a payload of
   ```
   {
     section: string;      // what section of the menu you want the link to be in
@@ -19,14 +19,14 @@ In order for plugins to be able to communicate to the parent app and other plugi
     helpText?: string;    // (optional) help text renders a tooltip in the site tour for this link
   }
   ```
-- `daaas:api:notification`: used to trigger a notification in the parent app, it takes a payload of
+- `scigateway:api:notification`: used to trigger a notification in the parent app, it takes a payload of
   ```
   {
     message: string;   // message you would like to display in your notification
     severity: string;  // one of "success", "warning" or "error" - details the type of notification. errors and warning generate popup notifications
   } 
   ```
-- `daaas:api:invalid_token`: used to invalidate the session token of the parent app. This will consequently redirect the user to the login page to refresh their tokens
+- `scigateway:api:invalid_token`: used to invalidate the session token of the parent app. This will consequently redirect the user to the login page to refresh their tokens
 ## Implementing messaging
 
 ### Sending messaging
@@ -43,7 +43,7 @@ The initial argument is a string representing the name of the event. In our use 
 
 ```
 document.dispatchEvent(
-    new CustomEvent('daaas-frontend', { detail: { type: "daaas:api:event", payload: {data1: "x", data2: "y"} } })
+    new CustomEvent('scigateway', { detail: { type: "scigateway:api:event", payload: {data1: "x", data2: "y"} } })
 );
 ```
 
@@ -54,9 +54,9 @@ For information on how actions should be named, see [ADR decision 6](https://git
 In order to be able to listen for events, you should add an event listener that listens to `daaas-frontend` events and perform some check on what the type of the event is and perform the relevant action needed when a message of that typ is recieved. e.g.
 
 ```
-document.addEventListener('daaas-frontend', e => {
+document.addEventListener('scigateway', e => {
   const action = (e as CustomEvent).detail;
-  if (action.type === 'daaas:api:plugin_rerender') {
+  if (action.type === 'scigateway:api:plugin_rerender') {
     render();
   }
 });
