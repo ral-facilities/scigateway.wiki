@@ -155,9 +155,9 @@ In `index.tsx`, place the following code: (replacing capitalised values with you
 
 ```
 document.dispatchEvent(
-  new CustomEvent('daaas-frontend', { 
+  new CustomEvent('scigateway', { 
       detail: {
-          type: 'daaas:api:register_route',
+          type: 'scigateway:api:register_route',
           payload: {
               section: 'Test',
               link: '/YOUR-PLUGIN-LOCATION',
