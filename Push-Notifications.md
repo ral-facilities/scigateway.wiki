@@ -1,6 +1,6 @@
 # Push Notifications
 
-The `daaas:api:notification` has been created to send notifications that will appear on the notification bell in the main UI.
+The `scigateway:api:notification` has been created to send notifications that will appear on the notification bell in the main UI.
 This event is 'public' in that it can be triggered from *any* plugin or from within the host application.
 
 ## WebSocket Plugin
