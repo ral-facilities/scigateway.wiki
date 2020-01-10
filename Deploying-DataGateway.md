@@ -39,6 +39,10 @@ iptables-save > /etc/sysconfig/iptables
 systemctl start httpd
 ```
 
+### 7. Install ICAT stack
+
+Follow the instructions according to the [ICAT Manual](https://github.com/icatproject/icat.manual/tree/master/tutorials)
+
 ## Deploying datagateway-table
 
 On `scigateway-preprod.esc.rl.ac.uk`, the code for datagateway and datagateway-api is cloned and built by the ICAT `glassfish` user.
@@ -141,3 +145,36 @@ systemctl restart httpd
 ```
 
 This tells mod_wsgi the actual location of our app and how to run it.
+
+### 4. Add data to ICAT
+
+In order to be able to run e2e tests against this server, we need to generate some test data. The command below will run the database generator script and will populate ICAT with test data. In your `datagateway-api` repo, run the following command:
+
+```
+python -m util.icat_db_generator
+```
+
+### 5. (OPTIONAL - if you need to be able to test file download functionality) Add some test files
+
+In order to be able to test download functionality, the files need to actually exist so the IDS can serve them.
+
+First, you need to allow the IDS access to ICAT (see https://github.com/icatproject/icat.manual/issues/11). In the IDS's `run.properties` file you need to change the `reader` config option to:
+
+```
+reader = simple username root password pw
+```
+
+Additionally, to make things simpler, set the IDS to work in single level mode by commenting out all of the options below the `# Properties for archive storage` comment.
+
+```
+# Properties for archive storage
+!plugin.archive.class = org.icatproject.ids.storage.ArchiveFileStorage
+!plugin.archive.dir = /home/glassfish/data/archive
+!writeDelaySeconds = 60
+!startArchivingLevel1024bytes = 5000000
+!stopArchivingLevel1024bytes =  4000000
+!storageUnit = datafile
+!tidyBlockSize = 500
+```
+
+Reinstall the IDS (rerun `./setup install`) and it should now be configured! Now you just need to create files for any files you would like to download - the IDS expects files to be in `/home/glassfish/data/main`, so create any test files you need there. They can just be empty files that you `touch` to create.
