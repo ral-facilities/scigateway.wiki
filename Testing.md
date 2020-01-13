@@ -126,7 +126,7 @@ You should then write tests using the `Jest` test framework and `Enzyme`, if you
 
 #### Code coverage
 
-A summary of the code coverage is available after running unit tests. For details information regarding the uncovered lines look into the code coverage report that is generated at the location: [package name]/coverage/lcov-report/index.html
+A summary of the code coverage is available after running unit tests. For details information regarding the uncovered lines look into the code coverage report that is generated at the location: *[package name]/coverage/lcov-report/index.html*
 
 #### What to do when snapshot tests fail
 
