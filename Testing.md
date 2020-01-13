@@ -124,6 +124,10 @@ You should then write tests using the `Jest` test framework and `Enzyme`, if you
      expect(testStore.getActions()[0]).toEqual(action());
    });
 
+#### Code coverage
+
+A summary of the code coverage is available after running unit tests. For details information regarding the uncovered lines look into the code coverage report that is generated at the location: [package name]/coverage/lcov-report/index.html
+
 #### What to do when snapshot tests fail
 
 When snapshots fail, that means that the underlying DOM structure of your component has changed. You need to confirm that this change was intended, e.g. you added a new component or property or something, or if it is something you didn't intend then you need to figure out why it changed and fix the issue (if it is an issue - sometimes the underlying structure changed due to changes in Material UI or another library and you can just update snapshots).
