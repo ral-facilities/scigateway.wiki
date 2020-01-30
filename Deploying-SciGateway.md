@@ -113,7 +113,23 @@ NOTE: You can only have one authentication server running at a time, so disable 
 git clone https://github.com/ral-facilities/scigateway-auth.git
 ```
 
-### 2. Add VirtualHost config to Apache:
+### 2. Create settings file
+
+In `/home/glassfish/scigateway/scigateway-auth`, you will need to copy the example config file `config.json.example` and modify it to suit your needs. The `host` and `port` values only affect the dev server and so can be ignored, but other options like `icat_url` need to be modified to suit your deployment.
+
+e.g. for our setup
+
+```
+{
+    "host": "127.0.0.1",
+    "port": 5000,
+    "debug_mode": false,
+    "icat_url": "https://scigateway-preprod.esc.rl.ac.uk:8181/icat",
+    "log_level": "INFO"
+}
+```
+
+### 3. Add VirtualHost config to Apache:
 
 `/etc/httpd/conf.d/scigateway-auth`
 
@@ -136,7 +152,7 @@ Listen 8000
 
 This sets up Apache to run `mod_wsgi` on port 8000. It expects a wsgi file in `/var/www/scigateway-auth/scigateway-auth.wsgi` and runs the server as the unprivileged `glassfish` user.
 
-### 3. Set up wsgi file
+### 4. Set up wsgi file
 
 Create `/var/www/datagateway-api/datagateway-api.wsgi`
 
@@ -157,18 +173,8 @@ systemctl restart httpd
 
 This tells mod_wsgi the actual location of our app and how to run it.
 
-### 4. Create settings file
+### 5. Modify `scigateway` `settings.json`
 
-In `/home/glassfish/scigateway/scigateway-auth`, you will need to copy the example config file `config.json.example` and modify it to suit your needs. The `host` and `port` values only affect the dev server and so can be ignored, but other options like `icat_url` need to be modified to suit your deployment.
+Since we are now using the ICAT authenticator, we need to update our settings.json to reflect this. It's recommended to update the `settings.json` in both the git folder (`/home/glassfish/scigateway/scigateway/settings.json`) and the deployment folder (`/var/www/html/settings.json`) - updating the deployment folder will immediately reflect any changes whereas updating the git folder will ensure the changes are applied when you next build SciGateway.
 
-e.g. for our setup
-
-```
-{
-    "host": "127.0.0.1",
-    "port": 5000,
-    "debug_mode": false,
-    "icat_url": "https://scigateway-preprod.esc.rl.ac.uk:8181/icat",
-    "log_level": "INFO"
-}
-```
+Switch the `auth-provider` field to say `icat` instead of `jwt`
