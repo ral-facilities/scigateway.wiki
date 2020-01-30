@@ -153,7 +153,7 @@ Listen 8000
 
      WSGIPassAuthorization On
      WSGIDaemonProcess scigateway-auth user=glassfish group=glassfish threads=1 python-path=/home/glassfish/scigateway/scigateway-auth 
-     WSGIScriptAlias /scigateway-auth /var/www/scigateway-auth/scigateway-auth.wsgi process-group=scigateway-auth application-group=%{GLOBAL}
+     WSGIScriptAlias / /var/www/scigateway-auth/scigateway-auth.wsgi process-group=scigateway-auth application-group=%{GLOBAL}
 
      <Directory /var/www/scigateway-auth>
           Options FollowSymLinks
