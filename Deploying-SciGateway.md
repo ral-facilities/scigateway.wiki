@@ -115,6 +115,8 @@ git clone https://github.com/ral-facilities/scigateway-auth.git
 
 ### 2. Add VirtualHost config to Apache:
 
+`/etc/httpd/conf.d/scigateway-auth`
+
 ```
 Listen 8000
 <VirtualHost *:8000>
@@ -132,7 +134,7 @@ Listen 8000
 </VirtualHost>
 ```
 
-This sets up Apache to run `mod_wsgi` on port 5000. It expects a wsgi file in `/var/www/scigateway-auth/scigateway-auth.wsgi` and runs the server as the unprivileged `glassfish` user.
+This sets up Apache to run `mod_wsgi` on port 8000. It expects a wsgi file in `/var/www/scigateway-auth/scigateway-auth.wsgi` and runs the server as the unprivileged `glassfish` user.
 
 ### 3. Set up wsgi file
 
