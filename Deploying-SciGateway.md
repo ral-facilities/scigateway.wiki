@@ -175,6 +175,6 @@ This tells mod_wsgi the actual location of our app and how to run it.
 
 ### 5. Modify `scigateway` `settings.json`
 
-Since we are now using the ICAT authenticator, we need to update our settings.json to reflect this. It's recommended to update the `settings.json` in both the git folder (`/home/glassfish/scigateway/scigateway/settings.json`) and the deployment folder (`/var/www/html/settings.json`) - updating the deployment folder will immediately reflect any changes whereas updating the git folder will ensure the changes are applied when you next build SciGateway.
+Since we are now using the ICAT authenticator, we need to update our settings.json to reflect this. It's recommended to update the `settings.json` in both the git folder (`/home/glassfish/scigateway/scigateway/public/settings.json`) and the deployment folder (`/var/www/html/settings.json`) - updating the deployment folder will immediately reflect any changes whereas updating the git folder will ensure the changes are applied when you next build SciGateway.
 
 Switch the `auth-provider` field to say `icat` instead of `jwt`
