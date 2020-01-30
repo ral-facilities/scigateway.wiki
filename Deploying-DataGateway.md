@@ -114,7 +114,7 @@ Listen 5000
 
      WSGIPassAuthorization On
      WSGIDaemonProcess datagateway-api user=glassfish group=glassfish threads=1 python-path=/home/glassfish/scigateway/datagateway-api
-     WSGIScriptAlias /datagateway-api /var/www/datagateway-api/datagateway-api.wsgi process-group=datagateway-api application-group=%{GLOBAL}
+     WSGIScriptAlias / /var/www/datagateway-api/datagateway-api.wsgi process-group=datagateway-api application-group=%{GLOBAL}
 
      <Directory /var/www/datagateway-api>
           Options FollowSymLinks
