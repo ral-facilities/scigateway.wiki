@@ -100,3 +100,73 @@ WantedBy=multi-user.target
 ```
 
 (this assumes that there is an unprivileged `glassfish` user that has cloned the SciGateway repo - as is used by the ICAT stack - you can change this to be any unprivileged user)
+
+## Deploying `scigateway-auth`
+
+It's all well and good to be able to deploy the test auth server, but this doesn't help if we want to authenticate using `scigateway-auth`, which supplies ICAT authentication capabilities. We can instead choose to set up `scigateway-auth` instead of the `auth-server.js` server.
+
+NOTE: You can only have one authentication server running at a time, so disable `auth-server.js` if you had previously set it up.
+
+### 1. Clone `scigateway-auth`
+
+```
+git clone https://github.com/ral-facilities/scigateway-auth.git
+```
+
+### 2. Add VirtualHost config to Apache:
+
+```
+Listen 8000
+<VirtualHost *:8000>
+     ServerName http://scigateway-preprod.esc.rl.ac.uk
+
+     WSGIPassAuthorization On
+     WSGIDaemonProcess scigateway-auth user=glassfish group=glassfish threads=1 python-path=/home/glassfish/scigateway/scigateway-auth 
+     WSGIScriptAlias /scigateway-auth /var/www/scigateway-auth/scigateway-auth.wsgi process-group=scigateway-auth application-group=%{GLOBAL}
+
+     <Directory /var/www/scigateway-auth>
+          Options FollowSymLinks
+          AllowOverride None
+          Require all granted
+     </Directory>
+</VirtualHost>
+```
+
+This sets up Apache to run `mod_wsgi` on port 5000. It expects a wsgi file in `/var/www/scigateway-auth/scigateway-auth.wsgi` and runs the server as the unprivileged `glassfish` user.
+
+### 3. Set up wsgi file
+
+Create `/var/www/datagateway-api/datagateway-api.wsgi`
+
+```
+#! /usr/bin/python3.6
+
+import logging
+import sys
+logging.basicConfig(stream=sys.stderr)
+sys.path.insert(0, '/home/glassfish/scigateway/scigateway-auth/scigateway-auth/')
+
+from app import app as application
+```
+
+```
+systemctl restart httpd
+```
+
+This tells mod_wsgi the actual location of our app and how to run it.
+
+### 4. Create settings file
+
+In `/home/glassfish/scigateway/scigateway-auth`, you will need to copy the example config file `config.json.example` and modify it to suit your needs. The `host` and `port` values only affect the dev server and so can be ignored, but other options like `icat_url` need to be modified to suit your deployment.
+
+e.g. for our setup
+
+```
+{
+    "host": "127.0.0.1",
+    "port": 5000,
+    "debug_mode": false,
+    "icat_url": "https://scigateway-preprod.esc.rl.ac.uk:8181/icat",
+    "log_level": "INFO"
+}
+```
