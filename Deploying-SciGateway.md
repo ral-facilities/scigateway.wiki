@@ -113,6 +113,19 @@ NOTE: You can only have one authentication server running at a time, so disable 
 git clone https://github.com/ral-facilities/scigateway-auth.git
 ```
 
+### 1. Install Python 3 + dependencies
+
+As `root`:
+```
+yum install epel-release
+yum install python36 python36-pip
+```
+
+As `glassfish`, in `/home/glassfish/scigateway/scigateway-auth`:
+```
+pip3 install --user -r requirements.txt
+```
+
 ### 2. Create settings file
 
 In `/home/glassfish/scigateway/scigateway-auth`, you will need to copy the example config file `config.json.example` and modify it to suit your needs. The `host` and `port` values only affect the dev server and so can be ignored, but other options like `icat_url` need to be modified to suit your deployment.
