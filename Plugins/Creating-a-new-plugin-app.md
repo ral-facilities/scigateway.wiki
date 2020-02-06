@@ -208,3 +208,45 @@ npm run serve:build
 ```
 
 and it will build your plugin and then serve the build output folder on port 5001.
+
+### Making sure Material-UI styles don't clash
+
+If you plugin uses Material-UI, then you will need to wrap your application code in a `<StylesProvider>` and pass in some options to ensure that the styles applied to the plugin don't accidentally apply to other plugins.
+
+```
+import { generateClassName, StylesProvider } from "@material-ui/core";
+
+const generateClassName = createGenerateClassName({
+  productionPrefix: 'demo' // this should be unique to your plugin but preferably short, since this is applied to every class so fewer characters = smaller code bundle
+  disableGlobal: true,
+});
+
+...
+
+class App extends React.Component<{}, { hasError: boolean }> {
+   ...
+   public render(): React.ReactNode {
+      ...
+      return (
+         <StylesProvider generateClassName={generateClassName}>
+            // your app goes here
+         <StylesProvider />
+      )
+   }
+} 
+```
+
+This is essentially saying that when in production, all your classes will be named `demo-{some number}` rather than the material UI default prefix `jss` - this ensures your custom classes don't override in production. The disableGlobal feature applies to Material UI core styles, and just tells Material UI whether it can assume it has total control over the CSS namespace. Since we're potentially loading multiple instances of Material UI, we tell it no and this stops default styles from clashing.
+
+Note that this will make class names essentially random and non-deterministic, which is good for production but potentially bad for e2e tests. To help with this, if you create an environment variable that is set when your e2e tests run, you can use this to disable the `disableGlobal` feature like so:
+
+```
+const generateClassName = createGenerateClassName({
+  productionPrefix: 'dgwt',
+
+  // Only set disable when we are in production and not running e2e tests;
+  // ensures class selectors are working on tests.
+  disableGlobal:
+    process.env.NODE_ENV === 'production' && !process.env.REACT_APP_E2E_TESTING,
+});
+```
