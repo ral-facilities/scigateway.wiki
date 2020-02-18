@@ -3,7 +3,7 @@ To develop the Scigateway you will need the following tools:
 - Node.js (https://nodejs.org/en/) - (LTS version at the time of writing is 10.15.3)
 - NPM (comes with the node.js installation - 6.4.1 bundled with node 10.15.3)
 - An IDE for developing with JavaScript (VS Code is a good cross-platform suggestion)
-- If you're developing for DataGateway, you'll need to install [Yarn](https://yarnpkg.com/lang/en/docs/install/)
+- [Yarn](https://yarnpkg.com/lang/en/docs/install/)
 
 Installation instructions are available on the sites for each tool and depend on your operating system, e.g. node can be installed as an msi on a windows machine
 
@@ -49,12 +49,12 @@ git clone https://github.com/ral-facilities/scigateway.git
 ```
 You then need to install the dependencies with 
 ```
-npm install
+yarn install
 ```
 
-When switching branches you may need to run `npm install` if the branch you are on has installed extra dependencies
+When switching branches you may need to run `yarn install` if the branch you are on has installed extra dependencies
 
-If you get errors about dependencies not being met, especially after switching branches, then this may be due to npm having mismatching versions and getting stuck and unable to upgrade. This can usually be fixed by deleting the `node_modules` folder and running `npm install` freshly (warning: reinstalling all dependencies will take a little while!)
+If you get errors about dependencies not being met, especially after switching branches, then this may be due to yarn having mismatching versions and getting stuck and unable to upgrade. This can usually be fixed by deleting the `node_modules` folder and running `yarn install` freshly (warning: reinstalling all dependencies will take a little while!)
 
 ### Parent app settings
 The parent app also needs a `settings.json` file in the `public` folder, this tells the app about all the plugins to load (whether hosted locally or not). 
@@ -110,7 +110,7 @@ git clone https://github.com/ral-facilities/daaas-frontend-demo-plugin.git
 ```
 You then need to install the dependencies with 
 ```
-npm install
+yarn install
 ```
 
 ### Building the demo plugin
@@ -118,13 +118,13 @@ npm install
 There are two ways to build plugins. For development, it is useful for the plugin to stand alone as it's own application and to be able to develop without the parent app. This is what is done when calling
 
 ```
-npm start
+yarn start
 ```
 
 However, this doesn't build the plugin in such a way that the parent application can run it. To do that, you must run
 
 ```
-npm run build
+yarn build
 ```
 
 To learn more about what this is doing, read [Creating a new plugin app](https://github.com/ral-facilities/scigateway/wiki/Creating-a-new-plugin-app)
@@ -134,12 +134,12 @@ To learn more about what this is doing, read [Creating a new plugin app](https:/
 There are two ways to host the plugin so that the parent app can load it's code. You can run
 
 ```
-npm run serve:build
+yarn serve:build
 ```
 
 which builds the plugin and serves it on port 5001.
 
-Alternatively, you can tell the parent application where your plugin build folder is located and it will serve it automatically for you. There is a `serve-plugins.js` script that is called as part of the parent app's `npm start` but it needs a config file to know what plugins to host. Use `micro-frontend-tools/dev-plugin-settings.example.json` as an example but it could also be a blank array for the `plugins` field.
+Alternatively, you can tell the parent application where your plugin build folder is located and it will serve it automatically for you. There is a `serve-plugins.js` script that is called as part of the parent app's `yarn start` but it needs a config file to know what plugins to host. Use `micro-frontend-tools/dev-plugin-settings.example.json` as an example but it could also be a blank array for the `plugins` field.
 
 As an example `dev-plugin-settings.json`:
 ```
@@ -160,13 +160,13 @@ Either method you choose, you will need to update the parent app's `public/setti
 ## Common commands
 Here is a list of common commands used in development and a short description of what they do
 
-- `npm start` - start the development server that does hot reloading
-- `npm run build` - build the final bundled javascript
-- `npm test` - run the tests and calculate the coverage
-- `npm run test:watch` - run the tests and watch for changes in order to run the tests again
-- `npm run lint:js` - lint (and fix as much as possible) the typescript/javascript code
-- `npm run e2e` - run the end-to-end tests in a headless mode (useful for CI systems)
-- `npm run e2e:interactive` - run the end-to-end tests interactively (useful for debugging e2e tests)
-- `npm storybook` - starts a storybook server to display component stories
+- `yarn start` - start the development server that does hot reloading
+- `yarn run build` - build the final bundled javascript
+- `yarn test` - run the tests and calculate the coverage
+- `yarn run test:watch` - run the tests and watch for changes in order to run the tests again
+- `yarn run lint:js` - lint (and fix as much as possible) the typescript/javascript code
+- `yarn run e2e` - run the end-to-end tests in a headless mode (useful for CI systems)
+- `yarn run e2e:interactive` - run the end-to-end tests interactively (useful for debugging e2e tests)
+- `yarn storybook` - starts a storybook server to display component stories
 
 More commands can be found in `package.json` - specifically in the `scripts` section
