@@ -8,7 +8,7 @@ Read [one-way dataflows](https://github.com/ral-facilities/daaas-frontend/wiki/U
 ### Installation
 Install the packages needed:
 ```
-npm install --save redux redux-thunk redux-logger react-redux@5.1.1 @types/react-redux @types/redux-logger
+yarn add redux redux-thunk redux-logger react-redux@5.1.1 @types/react-redux @types/redux-logger
 ```
 
 ### Types
