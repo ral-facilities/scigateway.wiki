@@ -9,7 +9,7 @@ Before creating a pull request, you should ensure that all the tests pass locall
 To run the unit tests, use the following command
 
 ```
-npm test
+yarn test
 ```
 
 This will run all the tests and output a code coverage report. You should ensure that code coverage does not regress if no code coverage tool is integrated as part of the pull request process.
@@ -19,7 +19,7 @@ This will run all the tests and output a code coverage report. You should ensure
 To run the e2e tests, use the following command
 
 ```
-npm run-script e2e
+yarn e2e
 ```
 
 This will build a production version of the code, serve it and run the e2e tests against said served site.
@@ -27,7 +27,7 @@ This will build a production version of the code, serve it and run the e2e tests
 If you would like to see the browser interactions yourself, run the command:
 
 ```
-npm run-script e2e:interactive
+yarn e2e:interactive
 ```
 
 Which will bring up the `Cypress` UI which you can use to select which tests to run and see the `Cypress` test runner interacting with the browser.
@@ -43,10 +43,14 @@ In general, the testing and assertion libraries make it relatively easy to read 
 When you create a new component `myComponent.tsx`, a corresponding `myComponent.test.tsx` file should be created in the same folder. Whilst developing tests, then running the tests in watch mode is useful as every time you save either your test file or the files you are testing the tests will rerun. To do so, run the following command:
 
 ```
-npm run-script test:watch
+yarn test:watch
 ```
 
-You can select options using `w` so do things like only run tests on files that have changed, or only run failed tests, or run specific files or tests based on regex matching filenames or testnames.
+You can select options using `w` so do things like only run tests on files that have changed, or only run failed tests, or run specific files or tests based on regex matching filenames or testnames. Additionally, you can choose to run a single test file not in watch mode by passing a subset of the name of the test file to the test command e.g.
+
+```
+yarn test myComponentTests
+```
 
 You should then write tests using the `Jest` test framework and `Enzyme`, if you are new to Jest & Enzyme then the [Flavio Copes Jest tutorial](https://flaviocopes.com/jest/) and [Scotch Enzyme and Jest tutorial](https://scotch.io/tutorials/testing-react-components-with-enzyme-and-jest) are a good start, but in general the process goes as follows:
 
@@ -135,7 +139,7 @@ When snapshots fail, that means that the underlying DOM structure of your compon
 To update all failing snapshots, run:
 
 ```
-npm test -- -u
+yarn test -u
 ```
 
 and commit the changes.
@@ -143,7 +147,7 @@ and commit the changes.
 To interactively change snapshots i.e go through one by one and accept and reject changes, then enter test watch mode:
 
 ```
-npm run test:watch
+yarn test:watch
 ```
 
 Then bring up the watch menu by pressing `w` to see all your options and then press `i` to select the interactive snapshot update mode.
@@ -155,7 +159,7 @@ When a new user story thought to have been completed, then before it can be mark
 Whilst writing e2e tests, it is recommended to use the interactive mode of Cypress as this means you won't have to rebuild your server every time and can use the Cypress test tools and browser developer tools to help you (e.g. find css selectors). As a reminder, the interactive test command is shown below:
 
 ```
-npm run-script e2e:interactive
+yarn e2e:interactive
 ```
 
 You should then write tests using the `Cypress` test framework, if you are new to Cypress then the [Cypress docs](https://docs.cypress.io/guides/getting-started/writing-your-first-test.html) are a good start, but in general the process goes as follows:
