@@ -6,7 +6,7 @@ Once you have this then you can run `create react app` to make a new app and pus
 
 To make a new react app with Typescript support run:
 ```
-npx create-react-app my-app --typescript
+yarn create react-app my-app --typescript
 ```
 
 ## Modifying the app to be a plugin
@@ -16,7 +16,7 @@ For an example of the code for a plugin see https://github.com/ral-facilities/da
 To modify a react app to work as a plugin then the webpack config needs to be modified to change the target to be a library. To do this we need to install `react-scripts-rewired`; this allows us to modify the webpack config without doing a full blown eject on the react app.
 
 ```
-npm install --save-dev react-scripts-rewired
+yarn add --dev react-scripts-rewired
 ```
 Then add a `webpack.config.extend.js` to the root of the codebase with the code:
 ```
@@ -62,7 +62,7 @@ The parent app runs [Single-SPA](https://single-spa.js.org/) and so expects cert
 
 If the plugin uses React then you can install `single-spa-react`:
 ```
-npm install single-spa-react @types/single-spa-react
+yarn add single-spa-react @types/single-spa-react
 ```
 and modify `index.tsx` to have the required hooks:
 ```
@@ -176,7 +176,7 @@ Read more about messaging here: [Messaging](https://github.com/ral-facilities/da
 Finally, you need to build your plugin 
 
 ```
-npm run build
+yarn build
 ```
 
 and serve it so the parent application can load it - see [Setting-up-a-dev-environment#serving-the-plugin](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment#serving-the-plugin) (remember to replace the `demo_plugin` name with your plugin name!)
@@ -184,9 +184,9 @@ and serve it so the parent application can load it - see [Setting-up-a-dev-envir
 For ease of serving your plugin, you will probably want to set up a "build and serve" command like the `demo_plugin` has. To do this, you need to install a simple CLI server utility, `serve`
 
 ```
-npm install --save-dev serve
+yarn add --dev serve
 ```
-(the `--save-dev` command saves the package as a development dependency)
+(the `--dev` argument saves the package as a development dependency)
 
 You can add a `serve:build` command to your `package.json` file under the `scripts` section:
 
@@ -196,7 +196,7 @@ You can add a `serve:build` command to your `package.json` file under the `scrip
   ...
   "scripts": {
     ...
-    "serve:build": "npm run build & serve -l 5001 build",
+    "serve:build": "yarn build & serve -l 5001 build",
   }
 }
 ```
@@ -204,7 +204,7 @@ You can add a `serve:build` command to your `package.json` file under the `scrip
 This command can be called by running the following on the command line
 
 ```
-npm run serve:build
+yarn serve:build
 ```
 
 and it will build your plugin and then serve the build output folder on port 5001.
