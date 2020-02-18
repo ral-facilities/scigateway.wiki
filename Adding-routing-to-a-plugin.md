@@ -2,7 +2,7 @@ Adding routing to an app is relatively straight forward, it mainly involves usin
 
 To add routing, first install the required packages:
 ```
-npm install --save react-router react-router-dom connected-react-router
+yarn add react-router react-router-dom connected-react-router
 ```
 Update the top level reducer to accept a `history` argument and add a `router` part to the state (n.b. it must be called router for the library to hook into the state)
 ```
