@@ -27,5 +27,5 @@ that includes two elements:
 The demo plugin is configured (in `index.tsx`) to connect to a WebSocket server running on `localhost:3210`.
 The demonstration server should be started from the command line in the plugin `src` directory:
 ```
-npm start serve:backend
+yarn serve:backend
 ```
