@@ -161,12 +161,12 @@ Either method you choose, you will need to update the parent app's `public/setti
 Here is a list of common commands used in development and a short description of what they do
 
 - `yarn start` - start the development server that does hot reloading
-- `yarn run build` - build the final bundled javascript
+- `yarn build` - build the final bundled javascript
 - `yarn test` - run the tests and calculate the coverage
-- `yarn run test:watch` - run the tests and watch for changes in order to run the tests again
-- `yarn run lint:js` - lint (and fix as much as possible) the typescript/javascript code
-- `yarn run e2e` - run the end-to-end tests in a headless mode (useful for CI systems)
-- `yarn run e2e:interactive` - run the end-to-end tests interactively (useful for debugging e2e tests)
+- `yarn test:watch` - run the tests and watch for changes in order to run the tests again
+- `yarn lint:js` - lint (and fix as much as possible) the typescript/javascript code
+- `yarn e2e` - run the end-to-end tests in a headless mode (useful for CI systems)
+- `yarn e2e:interactive` - run the end-to-end tests interactively (useful for debugging e2e tests)
 - `yarn storybook` - starts a storybook server to display component stories
 
 More commands can be found in `package.json` - specifically in the `scripts` section
