@@ -1,7 +1,7 @@
 ## Adding unit testing
 Create React App adds the frameworks for Jest unit tests by default and these are a good starting point. As well as these we want to add Enzyme to be able to do snapshot testing:
 ```
-npm install --save-dev enzyme enzyme-adapter-react-16 enzyme-to-json
+yarn add --dev enzyme enzyme-adapter-react-16 enzyme-to-json
 ```
 We should then update the `test` script in `package.json` to also run coverage
 ```
@@ -29,9 +29,9 @@ As well as conventional javascript tests there are also snapshot tests for the c
 ## Adding end-to-end testing
 Install Cypress (https://www.cypress.io/)
 ```
-npm install --save-dev cypress
+yarn add --dev cypress
 ```
-Run `npx cypress open` to create a new cypress project in your code base, then add new commands to the scripts section of your `package.json` to run the e2e tests:
+Run `yarn run cypress open` to create a new cypress project in your code base, then add new commands to the scripts section of your `package.json` to run the e2e tests:
 ```
 "cy:open": "cypress open",
 "cy:run": "cypress run",
@@ -65,21 +65,21 @@ You need to be running your site at the time you run these tests (i.e. run `npm 
 
 Install `cross-env` and `start-server-and-test`:
 ```
-npm install --save-dev cross-env start-server-and-test
+yarn add --dev cross-env start-server-and-test
 ```
 and add the following commands to the `scripts` section of `package.json`:
 ```
 "build:e2e": "cross-env REACT_APP_E2E_TESTING=true GENERATE_SOURCEMAP=false react-scripts build",
-"e2e:serve": "npm run build:e2e && node ./server/e2e-test-server.js",
+"e2e:serve": "yarn build:e2e && node ./server/e2e-test-server.js",
 "e2e:interactive": "start-server-and-test e2e:serve http://localhost:3000 cy:open",
 "e2e": "start-server-and-test e2e:serve http://localhost:3000 cy:run",
 ```
 
 To run the e2e tests run
 ```
-npm run e2e
+yarn e2e
 ```
 this will run the tests on the command line in a headless mode. To run the e2e tests interactively run
 ```
-npm run e2e:interactive
+yarn e2e:interactive
 ```
