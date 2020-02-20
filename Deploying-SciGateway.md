@@ -139,8 +139,8 @@ e.g. for our setup
     "debug_mode": false,
     "icat_url": "https://scigateway-preprod.esc.rl.ac.uk:8181/icat",
     "log_level": "INFO",
-    "access_token_valid_for": 30,
-    "refresh_token_valid_for": 10080,
+    "access_token_valid_for": 120,
+    "refresh_token_valid_for": 120,
     "blacklist": [],
     "verify": "/home/glassfish/scigateway/scigateway-auth/icat_cert.crt"
 }
