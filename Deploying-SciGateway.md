@@ -138,8 +138,19 @@ e.g. for our setup
     "port": 5000,
     "debug_mode": false,
     "icat_url": "https://scigateway-preprod.esc.rl.ac.uk:8181/icat",
-    "log_level": "INFO"
+    "log_level": "INFO",
+    "access_token_valid_for": 30,
+    "refresh_token_valid_for": 10080,
+    "blacklist": [],
+    "verify": "/home/glassfish/scigateway/scigateway-auth/icat_cert.crt"
 }
+```
+
+The `verify` config option specifies how `requests` will verify that ICAT is trusted to communicate over SSL. This can be set to `false` to disable certificate verification but better is to supply ICAT's actual self signed certificate. ICAT's certificate can be extracted using the following steps:
+
+```
+keytool -importkeystore -srckeystore /home/glassfish/payara[version-string]/glassfish/domains/domain1/config/keystore.jks -srcstoretype JKS -srcstorepass changeit -destkeystore keystore.p12 -storepass changeit -deststoretype PKCS12
+openssl pkcs12 -in keystore.p12 -passin pass:changeit -clcerts -nokeys -out /home/glassfish/scigateway/scigateway-auth/icat_cert.crt
 ```
 
 ### 3. Add VirtualHost config to Apache:
