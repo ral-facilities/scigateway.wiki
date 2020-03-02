@@ -203,6 +203,6 @@ Since we are now using the ICAT authenticator, we need to update our settings.js
 
 Switch the `auth-provider` field to say `icat` instead of `jwt`
 
-### 6. *OPTIONAL* Check ICAT authenticator info settings
+### 6. ***OPTIONAL***: Check ICAT authenticator info settings
 
 In order to make the most of the SciGateway ICAT authenticator, the `run.properties` file of the ICAT you are suing may need to be updated. There are optional config options for authenticators: `friendly`, which specifies a more human readable name for the authenticator; and `admin`, which indicates whether an authenticator is intended for admin use only. If a `friendly` name is set, then SciGateway will display that name in the dropdown instead of the mnemonic, and if `admin` is true then SciGateway will not display it in the dropdown (since that authenticator is for admin use only, it should not be displayed in the frontend). Updating the `run.properties` file requires reinstalling ICAT, and thus production ICATs will need to plan around this, either by incorporating the change into existing downtime plans or planning a downtime exclusively for this change.
