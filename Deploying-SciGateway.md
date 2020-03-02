@@ -202,3 +202,7 @@ This tells mod_wsgi the actual location of our app and how to run it.
 Since we are now using the ICAT authenticator, we need to update our settings.json to reflect this. It's recommended to update the `settings.json` in both the git folder (`/home/glassfish/scigateway/scigateway/public/settings.json`) and the deployment folder (`/var/www/html/settings.json`) - updating the deployment folder will immediately reflect any changes whereas updating the git folder will ensure the changes are applied when you next build SciGateway.
 
 Switch the `auth-provider` field to say `icat` instead of `jwt`
+
+### 6. *OPTIONAL* Check ICAT authenticator info settings
+
+In order to make the most of the SciGateway ICAT authenticator, the `run.properties` file of the ICAT you are suing may need to be updated. There are optional config options for authenticators: `friendly`, which specifies a more human readable name for the authenticator; and `admin`, which indicates whether an authenticator is intended for admin use only. If a `friendly` name is set, then SciGateway will display that name in the dropdown instead of the mnemonic, and if `admin` is true then SciGateway will not display it in the dropdown (since that authenticator is for admin use only, it should not be displayed in the frontend). Updating the `run.properties` file requires reinstalling ICAT, and thus production ICATs will need to plan around this, either by incorporating the change into existing downtime plans or planning a downtime exclusively for this change.
