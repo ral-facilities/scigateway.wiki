@@ -11,5 +11,5 @@ The search box is a material-ui grid made up of several sub-components which can
 * `CheckboxesGroup `
 * `SearchButton`
 
-The first three components take user input to modify the parameters sent to the search library Lucene. Users may filter by date, search string and the type of data entity they would like to search (Dataset, Datafile and Investigation).
-The SearchButton 
+The first three components take user input to modify the parameters sent to the search library Lucene. Users may filter by date, search string and the type of data entity they would like to search (Dataset, Datafile and Investigation). These parameters are saved to the Redux store for use and retrieval by the SearchButton. 
+The SearchButton contains both functionality for rendering the user interface search button and for formatting, sending and storing the Lucene response data. It is good practice to separate UI from functionality so this requires a refactor. 
