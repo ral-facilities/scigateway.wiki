@@ -33,3 +33,4 @@
     * [Deploying Datagateway](https://github.com/ral-facilities/daaas-frontend/wiki/Deploying-Datagateway)
 * Plugins
   * [`datagateway-table`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Table)
+  * [`datagateway-search`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Search)
