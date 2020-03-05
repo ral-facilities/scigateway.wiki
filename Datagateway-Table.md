@@ -1,6 +1,6 @@
 ## Table UI code overview
 
-As can be seen in `src/App.tsx`, the top level of the App various table components on different routes e.g. `stc/table/investigationTable.component.tsx`. These are the configured tables, which are described below.
+As can be seen in `src/App.tsx`, the top level of the App various table components on different routes e.g. `src/table/investigationTable.component.tsx`. These are the configured tables, which are described below.
 
 ### Configured tables
 
