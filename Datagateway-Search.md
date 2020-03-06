@@ -1,5 +1,3 @@
-# Datagateway-search
-
 The datagateway-search plugin is split into two logical components: the search box and the search table. The search box handles modifying and sending search requests while the table presents the retrieved data. These are contained and formatted in an overall component `src/searchPageContainer.tsx` which can be seen in `src/App.tsx`
 
 ## Search Box
