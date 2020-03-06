@@ -14,3 +14,15 @@ The first three components take user input to modify the parameters sent to the 
 These parameters are saved to the Redux store for retrieval and use by the SearchButton. 
 This component contains both functionality for rendering the user interface search button and for handling the Lucene request. (It is good practice to separate UI from functionality so this will require a refactor.)
 The SearchButton formats the input parameters to build and send a request to Lucene which then returns a list of matching data Ids.
+
+## Search Table
+
+On sending a search request the searchPageTable will render a tabpanel containing a table for each of the entity types:
+
+* datafileSearchTable
+* datasetSearchTable
+* investigationSearchTable
+
+The data is retrieved using the ids provided from the Lucene search. Sending a request with blank fields will default to retrieving the entire dataset. 
+The search table uses functions imported from `datagateway-common` and so is similar in performance to `datagateway-table` which also depends on these shared resources. 
+As such descriptions of the behaviour of the column filters and cart can be found at [the dg-table wiki page.](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Table)
