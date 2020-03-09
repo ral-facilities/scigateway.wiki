@@ -23,6 +23,9 @@ On sending a search request the searchPageTable will render a tabpanel containin
 * `datasetSearchTable`
 * `investigationSearchTable`
 
-The data is retrieved using the ids in the Redux store provided from the Lucene search. Sending a request with blank fields will default to retrieving the entire dataset. 
-The data fetch and filter functions that the search table uses are imported from `datagateway-common`. `datagateway-table` also depends on these shared resources and so `datagateway-search` displays similar behaviour to that plugin. For instance it is possible to sort and filter the table columns and add selected data to a cart. 
+The data is retrieved using the ids in the Redux store provided from the Lucene search.  The Lucene ids are provided as an argument to a Redux action called `fetchData` which dispatches a data entity specific function (e.g. `fetchDatafiles`).  
+Sending a request with blank fields will default to retrieving the entire dataset.
+
+The data fetch and filter functions that the search table uses are imported from `datagateway-common`. 
+`datagateway-table` also depends on these shared resources and so `datagateway-search` displays similar behaviour to that plugin and has a comparable table format. For instance it is possible to sort and filter the table columns and add selected data to a cart. 
 Descriptions of the behaviour of the column filters and cart can be found at the [dg-table wiki page.](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Table)
