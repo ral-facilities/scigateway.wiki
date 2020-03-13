@@ -34,3 +34,4 @@
 * Plugins
   * [`datagateway-table`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Table)
   * [`datagateway-search`](https://github.com/ral-facilities/daaas-frontend/wiki/Datagateway-Search)
+  * [`datagateway-download`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Download)
