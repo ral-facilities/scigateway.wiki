@@ -23,6 +23,17 @@ Note: if installing Node.js on Linux machines please read https://nodejs.org/en/
     - [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - enhances VSCode git support
   - General:
     - [Code Coverage](https://marketplace.visualstudio.com/items?itemName=markis.code-coverage) - highlights uncovered lines of code in the editor
+- Useful [Atom](https://atom.io/) extensions:
+  - General:
+    - [highlight-selected](https://github.com/richrace/highlight-selected) - highlights the current selected word across the rest of the page
+    - [file-icons](https://github.com/file-icons/atom) - adds more file icons to make the file tree view easier to use
+    - [atom-ide-ui](https://github.com/facebookarchive/atom-ide-ui) - autocomplete, goto definition, hover-to-reveal, and more...
+  - React development:
+    - [ide-typescript](https://github.com/atom/ide-typescript) - extra TypeScript support for atom-ide-ui including errors and warnings 
+    - [prettier-atom](https://github.com/prettier/prettier-atom) - can format files using Prettier
+    - [react](https://github.com/orktes/atom-react) - React support for Atom (e.g. syntax highlighting and auto-indentation)
+    - [language-typescript-react](https://github.com/deankevorkian/language-typescript-react) - there are some issues with the existing grammar so you may or may not need this
+
 
 Feel free to add any other helpful tools to this list :)
 
