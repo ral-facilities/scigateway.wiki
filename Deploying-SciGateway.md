@@ -4,9 +4,11 @@ Below I will describe how I set up SciGateway on the [`scigateway-preprod.esc.rl
 
 ## Server setup
 
-### 1. Install node
+### 1. Install node & yarn
 
-([Instructions](https://github.com/nodesource/distributions/blob/master/README.md#enterprise-linux-based-distributions))
+([Node Instructions](https://github.com/nodesource/distributions/blob/master/README.md#enterprise-linux-based-distributions))
+
+([Yarn instructions](https://classic.yarnpkg.com/en/docs/install/#centos-stable))
 
 ### 2. Install Apache:
 ```
@@ -59,7 +61,7 @@ On `scigateway-preprod.esc.rl.ac.uk`, the SciGateway repository is cloned and bu
 ### 1. Build SciGateway
 
 ```
-npm run build
+yarn build
 ```
 
 This will build SciGateway in production mode. This will minimise the JavaScript and perform other performance improvements.
