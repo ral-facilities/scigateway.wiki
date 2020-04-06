@@ -56,11 +56,11 @@ systemctl start httpd
 
 ## Deploying SciGateway
 
-On `scigateway-preprod.esc.rl.ac.uk`, the SciGateway repository is cloned and built by the ICAT `glassfish` user.
+On `scigateway-preprod.esc.rl.ac.uk`, the SciGateway repository is cloned and built by the ICAT `glassfish` user in the `/home/glassfish/scigateway` folder - which contains all the git repos.
 
 ### 1. (If cloning the repo for the first time) Setup SciGateway repo
 
-Run `yarn install` to install dependencies and ensure your settings files are correct (e.g. `public/settings.json` exists and is configured correctly, check your strings file (default is `puclic/res/default.json`))
+Run `yarn install` to install dependencies and ensure your settings files are correct (e.g. `public/settings.json` exists and is configured correctly, check your strings file (default is `public/res/default.json`))
 
 ### 2. Build SciGateway
 
