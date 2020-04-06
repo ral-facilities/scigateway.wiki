@@ -2,9 +2,11 @@ Below I will describe how I set up datagateway-table and datagateway-api on the 
 
 ## Server setup
 
-### 1. Install node
+### 1. Install node & yarn
 
-([Instructions](https://github.com/nodesource/distributions/blob/master/README.md#enterprise-linux-based-distributions))
+([Node Instructions](https://github.com/nodesource/distributions/blob/master/README.md#enterprise-linux-based-distributions))
+
+([Yarn instructions](https://classic.yarnpkg.com/en/docs/install/#centos-stable))
 
 ### 2. Install Apache
 ```
@@ -52,9 +54,9 @@ On `scigateway-preprod.esc.rl.ac.uk`, the code for datagateway and datagateway-a
 ```
 git clone https://github.com/ral-facilities/datagateway.git
 cd datagateway
-npm install
+yarn install
 cd packages/datagateway-table
-npm run build
+yarn build
 ```
 
 This will build datagateway-table in production mode. This will minimise the JavaScript and perform other performance improvements, as well as building it in such a way that the parent app can load it.
