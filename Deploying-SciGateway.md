@@ -25,7 +25,7 @@ iptables-save > /etc/sysconfig/iptables
 
 ### 4. Add VirtualHost config to Apache:
 
-`/etc/httpd/conf.d/scigateway`
+`/etc/httpd/conf.d/scigateway.conf`
 ```
 <VirtualHost *:80>
   ServerName http://scigateway-preprod.esc.rl.ac.uk
