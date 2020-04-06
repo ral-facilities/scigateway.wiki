@@ -58,7 +58,11 @@ systemctl start httpd
 
 On `scigateway-preprod.esc.rl.ac.uk`, the SciGateway repository is cloned and built by the ICAT `glassfish` user.
 
-### 1. Build SciGateway
+### 1. (If cloning the repo for the first time) Setup SciGateway repo
+
+Run `yarn install` to install dependencies and ensure your settings files are correct (e.g. `public/settings.json` exists and is configured correctly, check your strings file (default is `puclic/res/default.json`))
+
+### 2. Build SciGateway
 
 ```
 yarn build
@@ -66,7 +70,7 @@ yarn build
 
 This will build SciGateway in production mode. This will minimise the JavaScript and perform other performance improvements.
 
-### 2. Copy build contents to Apache web root
+### 3. Copy build contents to Apache web root
 
 ```
 cp build/* /var/www/html/
