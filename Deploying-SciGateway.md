@@ -119,12 +119,16 @@ NOTE: You can only have one authentication server running at a time, so disable 
 git clone https://github.com/ral-facilities/scigateway-auth.git
 ```
 
-### 1. Install Python 3 + dependencies
+### 1. Install Python 3, mod_wsgi + dependencies
 
 As `root`:
 ```
 yum install epel-release
 yum install python36 python36-pip
+yum install httpd-devel
+pip3 install mod-wsgi
+mod_wsgi-express install-module > /etc/httpd/conf.modules.d/02-wsgi.conf
+```
 ```
 
 As `glassfish`, in `/home/glassfish/scigateway/scigateway-auth`:
