@@ -73,7 +73,7 @@ This will build SciGateway in production mode. This will minimise the JavaScript
 ### 3. Copy build contents to Apache web root
 
 ```
-cp build/* /var/www/html/
+cp -r build/* /var/www/html/
 ```
 
 ## Deploying `auth-server.js`
