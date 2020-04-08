@@ -129,7 +129,6 @@ yum install httpd-devel
 pip3 install mod-wsgi
 mod_wsgi-express install-module > /etc/httpd/conf.modules.d/02-wsgi.conf
 ```
-```
 
 As `glassfish`, in `/home/glassfish/scigateway/scigateway-auth`:
 ```
