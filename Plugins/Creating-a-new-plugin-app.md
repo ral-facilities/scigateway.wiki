@@ -13,32 +13,36 @@ yarn create react-app my-app --typescript
 For an example of the code for a plugin see https://github.com/ral-facilities/daaas-frontend-demo-plugin, the modifications made to that app to make it a plugin are described below.
 
 ### Building as a library
-To modify a react app to work as a plugin then the webpack config needs to be modified to change the target to be a library. To do this we need to install `react-scripts-rewired`; this allows us to modify the webpack config without doing a full blown eject on the react app.
+To modify a react app to work as a plugin then the webpack config needs to be modified to change the target to be a library. To do this we need to install `@craco/craco`; this allows us to modify the webpack config without doing a full blown eject on the react app.
 
 ```
-yarn add --dev react-scripts-rewired
+yarn add --dev @craco/craco
 ```
-Then add a `webpack.config.extend.js` to the root of the codebase with the code:
+Then add a `craco.config.js` to the root of the codebase with the code:
 ```
-module.exports = (webpackConfig, env, { paths }) => {
-  webpackConfig.externals = {
-    'react': 'React', // Case matters here 
-    'react-dom': 'ReactDOM', // Case matters here
-  }
+module.exports = {
+  webpack: {
+    configure: (webpackConfig, { env, paths }) => {
+      webpackConfig.externals = {
+        react: 'React', // Case matters here
+        'react-dom': 'ReactDOM', // Case matters here
+      };
 
-  if (env === "production" && !process.env.REACT_APP_E2E_TESTING) {
-      webpackConfig.output.library = "demo_plugin"
-      webpackConfig.output.libraryTarget = "window"
+      if (env === 'production' && !process.env.REACT_APP_E2E_TESTING) {
+        webpackConfig.output.library = 'demo_plugin';
+        webpackConfig.output.libraryTarget = 'window';
 
-      webpackConfig.output.filename = '[name].js'
-      webpackConfig.output.chunkFilename = '[name].chunk.js'
+        webpackConfig.output.filename = '[name].js';
+        webpackConfig.output.chunkFilename = '[name].chunk.js';
 
-      delete webpackConfig.optimization.splitChunks
-      webpackConfig.optimization.runtimeChunk = false
-  }
+        delete webpackConfig.optimization.splitChunks;
+        webpackConfig.optimization.runtimeChunk = false;
+      }
 
-  return webpackConfig
-}
+      return webpackConfig;
+    },
+  },
+};
 ```
 where `demo_plugin` should be changed for the name of your plugin. Note the webpack externals - this will mean that the plugin uses external versions of React and ReactDOM. Add the following to your `index.html`:
 
@@ -47,15 +51,6 @@ where `demo_plugin` should be changed for the name of your plugin. Note the webp
 <script crossorigin src="https://unpkg.com/react-dom@16/umd/react-dom.production.min.js"></script>
 ```
 inside the body tag. If you need a dev version then you can change these to `react.development.js` and `react-dom.developement.js` temporarily.
-
-Also add a `webpackDevServer.config.extend.js` file with the contents:
-```
-module.exports = (webpackDevServerConfig, env, { paths }) => {
-    return webpackDevServerConfig
-}
-```
-
-React scripts rewired sometimes has slightly older requirements for libraries and some may need to be downgraded; this will very much depend on the version of react-scripts-rewired at the time of making a plugin. Therefore, to work out what to downgrade run `npm run build` and see what fails due to a library version.
 
 ### Adding Single-SPA hooks
 The parent app runs [Single-SPA](https://single-spa.js.org/) and so expects certain hooks to be able to load a plugin (i.e. a `bootstrap`, `mount` and `unmount` method).
