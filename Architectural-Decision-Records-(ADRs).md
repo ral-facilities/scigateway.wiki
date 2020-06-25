@@ -251,3 +251,20 @@ We shall use `apispec` due to the above reasons (popularity, large backing org, 
 **Consequences:**
 - `apispec` controls our OpenAPI spec generation
 - Our OpenAPI documentation is written as docstrings for the endpoints.
+
+-------------
+
+15. Use `react-i18next` for internationalisation in DataGateway
+
+**Status:** accepted
+
+**Context:**
+SciGateway uses it's own translation solution, but in the development of DataGateway there were times where more advanced technology (e.g. pluralisation) would be needed - additionally a non-redux solution would be needed for `datagateway-download`.
+
+Multiple libraries were identified in [datagateway#84](https://github.com/ral-facilities/datagateway/issues/84): [`i18next`/`react-i18next`](https://react.i18next.com/), [`react-intl`](https://github.com/formatjs/react-intl) and [`polyglot.js`](https://airbnb.io/polyglot.js/).
+
+**Decision:**
+`react-i18next` was chosen over the others. `polyglot.js` was ruled out for not supporting React officially, meaning we'd have to do this ourself or find a third party library to do so. `react-i18next` and `react-intl` are both pretty similar in their offerings, but despite `react-intl` technically being the more popular react library, `react-i18next` is still pretty popular, the `i18next` project is the longest running and most stable since `react-intl` almost went unsupported due to Yahoo dropping it's support. Additionally, there were some nice features of `react-i18next`, such as allowing nested translation dictionaries and automatically providing libraries for things like file loading and language detection. 
+
+**Consequences:**
+- `datagateway` now uses the `react-i18next` library to translate it's strings.
