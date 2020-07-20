@@ -28,6 +28,7 @@ Note: if installing Node.js on Linux machines please read https://nodejs.org/en/
     - [highlight-selected](https://github.com/richrace/highlight-selected) - highlights the current selected word across the rest of the page
     - [file-icons](https://github.com/file-icons/atom) - adds more file icons to make the file tree view easier to use
     - [atom-ide-ui](https://github.com/facebookarchive/atom-ide-ui) - autocomplete, goto definition, hover-to-reveal, and more...
+    - [lcov-info](https://github.com/jacogr/atom-lcov-info) - highlights uncovered lines of code in the editor
   - React development:
     - [ide-typescript](https://github.com/atom/ide-typescript) - extra TypeScript support for atom-ide-ui including errors and warnings 
     - [prettier-atom](https://github.com/prettier/prettier-atom) - can format files using Prettier
