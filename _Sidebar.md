@@ -32,6 +32,6 @@
   * Deploying plugins
     * [Deploying Datagateway](https://github.com/ral-facilities/scigateway/wiki/Deploying-Datagateway)
 * Plugins
-  * [`datagateway-table`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Table)
+  * [`datagateway-dataview`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Dataview)
   * [`datagateway-search`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Search)
   * [`datagateway-download`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Download)
