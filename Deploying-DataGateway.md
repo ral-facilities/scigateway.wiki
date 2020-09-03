@@ -1,4 +1,4 @@
-Below I will describe how I set up datagateway-table and datagateway-api on the [`scigateway-preprod.esc.rl.ac.uk`](http://scigateway-preprod.esc.rl.ac.uk) machine.
+Below I will describe how I set up datagateway-dataview and datagateway-api on the [`scigateway-preprod.esc.rl.ac.uk`](http://scigateway-preprod.esc.rl.ac.uk) machine.
 
 ## Server setup
 
@@ -45,38 +45,38 @@ systemctl start httpd
 
 Follow the instructions according to the [ICAT Manual](https://github.com/icatproject/icat.manual/tree/master/tutorials)
 
-## Deploying datagateway-table
+## Deploying datagateway-dataview
 
 On `scigateway-preprod.esc.rl.ac.uk`, the code for datagateway and datagateway-api is cloned and built by the ICAT `glassfish` user.
 
-### 1. Build datagateway-table
+### 1. Build datagateway-dataview
 
 ```
 git clone https://github.com/ral-facilities/datagateway.git
 cd datagateway
 yarn install
-cd packages/datagateway-table
+cd packages/datagateway-dataview
 yarn build
 ```
 
-This will build datagateway-table in production mode. This will minimise the JavaScript and perform other performance improvements, as well as building it in such a way that the parent app can load it.
+This will build datagateway-dataview in production mode. This will minimise the JavaScript and perform other performance improvements, as well as building it in such a way that the parent app can load it.
 
 ### 2. Copy build contents to web folder
 
 ```
-cp build/* /var/www/datagateway-table/
+cp build/* /var/www/datagateway-dataview/
 ```
 
 ### 3. Set up apache virtualhost
 
-`/etc/httpd/conf.d/datagateway-table.conf`
+`/etc/httpd/conf.d/datagateway-dataview.conf`
 ```
 Listen 5001
 <VirtualHost *:5001>
-    DocumentRoot "/var/www/datagateway-table"
+    DocumentRoot "/var/www/datagateway-dataview"
     ServerName http://scigateway-preprod.esc.rl.ac.uk
 
-    <Directory /var/www/datagateway-table>
+    <Directory /var/www/datagateway-dataview>
         RewriteEngine off
 
         Options Indexes FollowSymLinks
@@ -90,15 +90,15 @@ Listen 5001
 systemctl restart httpd
 ```
 
-This sets up Apache on port 5001, and tells it to serve the contents of `/var/www/datagateway-table`
+This sets up Apache on port 5001, and tells it to serve the contents of `/var/www/datagateway-dataview`
 
 ### 4. Copy contents of `settings.json` to `/var/www/html/settings.json`
 
-Currently, datagateway-table expects the settings file to be in the web root, but SciGateway settings file is stored there. For now, copying in the contents of datagateway-table's settings file into SciGateway's is sufficient to get it working. Ensure that api url points to `scigateway-preprod.esc.rl.ac.uk:5000`
+Currently, datagateway-dataview expects the settings file to be in the web root, but SciGateway settings file is stored there. For now, copying in the contents of datagateway-dataview's settings file into SciGateway's is sufficient to get it working. Ensure that api url points to `scigateway-preprod.esc.rl.ac.uk:5000`
 
 ## Deploying datagateway-api
 
-In order for datagateway-table to be able to load data, it needs to be able to contact the api server.
+In order for datagateway-dataview to be able to load data, it needs to be able to contact the api server.
 
 ### 1. Clone datagateway-api
 
