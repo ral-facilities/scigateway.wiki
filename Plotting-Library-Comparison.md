@@ -18,8 +18,6 @@ Some of the specific charts/graphs that we may need to include:
 * should not take a lot of code to create more complex graphs i.e. chloropleths/maps,
 * graphs could be interactive and can be customised to our needs.
 
-TODO: Get the list of charts we may require for statistics.
-
 In addition to this, a good overview of the charts mentioned is also mentioned in this [article](https://blog.theodo.com/2019/08/how-i-chose-the-number-one-react-graphing-library/).
 The article also highlights a table of the types of charts the libraries offer (basic, scientific, financial and statistical).
 
