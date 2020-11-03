@@ -4,18 +4,19 @@
 A plotting/charting library is required for the DataGateway project in order to visualise the data that will be provided to the user. 
 
 The plotting library will be selected on the basis of:
-	* ease of use
-	* documentation
-	* support/large user base
-	* chart types
-	* flexibility for styling/behaviour customisation
+
+* ease of use,
+* documentation,
+* support/large user base,
+* chart types,
+* flexibility for styling/behaviour customisation.
 
 Some of the specific charts/graphs that we may need to include:
-	
-	* library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
-	* should have basic charts/or be easy to create basic charts: bar, pie, line etc.
-	* should not take a lot of code to create more complex graphs i.e. chloropleths/maps
-	* graphs could be interactive and can be customised to our needs,
+
+* library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
+* should have basic charts/or be easy to create basic charts: bar, pie, line etc.,
+* should not take a lot of code to create more complex graphs i.e. chloropleths/maps,
+* graphs could be interactive and can be customised to our needs.
 
 TODO: Get the list of charts we may require for statistics.
 
