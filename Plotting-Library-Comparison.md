@@ -35,9 +35,9 @@ There are a handful of libraries that are made for plotting with React. The sele
 
 There are others that may be considered at a later point:
 
-	- D3.js [https://d3js.org/](https://d3js.org/) - [https://github.com/d3/d3](https://github.com/d3/d3)
-	- Plotly.js - [https://plot.ly/javascript/react/](https://plot.ly/javascript/react/)
-	- ChartJs - [https://www.chartjs.org/](https://www.chartjs.org/) - [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
+* D3.js [https://d3js.org/](https://d3js.org/) - [https://github.com/d3/d3](https://github.com/d3/d3)
+* Plotly.js - [https://plot.ly/javascript/react/](https://plot.ly/javascript/react/)
+* ChartJs - [https://www.chartjs.org/](https://www.chartjs.org/) - [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
 
 # Libraries comparison
 ## Nivo
