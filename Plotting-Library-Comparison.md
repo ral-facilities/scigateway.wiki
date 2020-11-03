@@ -12,10 +12,10 @@ The plotting library will be selected on the basis of:
 
 Some of the specific charts/graphs that we may need to include:
 	
-	1. library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
-	2. should have basic charts/or be easy to create basic charts: bar, pie, line etc.
-	3. should not take a lot of code to create more complex graphs i.e. chloropleths/maps
-	4. graphs could be interactive and can be customised to our needs,
+	* library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
+	* should have basic charts/or be easy to create basic charts: bar, pie, line etc.
+	* should not take a lot of code to create more complex graphs i.e. chloropleths/maps
+	* graphs could be interactive and can be customised to our needs,
 
 TODO: Get the list of charts we may require for statistics.
 
