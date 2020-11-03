@@ -4,23 +4,23 @@
 A plotting/charting library is required for the DataGateway project in order to visualise the data that will be provided to the user. 
 
 The plotting library will be selected on the basis of:
-	- ease of use
-	- documentation
-	- support/large user base
-	- chart types
-	- flexibility for styling/behaviour customisation
+	* ease of use
+	* documentation
+	* support/large user base
+	* chart types
+	* flexibility for styling/behaviour customisation
 
-Some of the specific charts/graphs that we may need include:
+Some of the specific charts/graphs that we may need to include:
 	
-	- library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
-	- should have basic charts/or be easy to create basic charts: bar, pie, line etc.
-	- should not take a lot of code to create more complex graphs i.e. chloropleths/maps
-	- graphs could be interactive and can be customised to our needs,
+	1. library license should meet our requirements and we do not want a commercial library (i.e. MIT license would be ideal),
+	2. should have basic charts/or be easy to create basic charts: bar, pie, line etc.
+	3. should not take a lot of code to create more complex graphs i.e. chloropleths/maps
+	4. graphs could be interactive and can be customised to our needs,
 
 TODO: Get the list of charts we may require for statistics.
 
 In addition to this, a good overview of the charts mentioned is also mentioned in this [article](https://blog.theodo.com/2019/08/how-i-chose-the-number-one-react-graphing-library/).
-The article also highlights a table of the types of charts the libraries offer (basic, scientific, finanicial and statistical).
+The article also highlights a table of the types of charts the libraries offer (basic, scientific, financial and statistical).
 
 # Candidate libraries
 
@@ -56,7 +56,7 @@ VERDICT: Thorough documentation with interactive editor which means you can cust
 
 | PROS                                                                   | CONS                                                                                                              |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Charts are composable and not just fixed on high-level components      |  Not a great variety offered except from basics: Area, Bar, Line, Pie, Radar, RadialBar, Scatter, Funnel, Treemap |                                                                                           |
+| Charts are composable and not just fixed on high-level components      |  Not a great variety offered except basics: Area, Bar, Line, Pie, Radar, RadialBar, Scatter, Funnel, Treemap |                                                                                           |
 | Very popular library (one of largest on NPM) and has a large community |                                                                                                                   |                                                                                                                                                                                             |                                                                                                  |
 
 VERDICT: Is composable from different components. Not a wide variety of charts available but all basic are present.
@@ -88,7 +88,7 @@ VERDICT: Similar to recharts/react-vis in that it is composable, again, not a gr
 | Custom tailored to requirements and similar to working with D3.js  | Requires a lot of code in order to create charts |
 
 
-VERDICT: Similar to using D3 and requires a lot extra work to create charts, however if we have specific requirements for the type of charts we need then this is ideal.
+VERDICT: Similar to using D3 and requires a lot of extra work to create charts, however, if we have specific requirements for the type of charts we need then this is ideal.
 
 ## D3.js
 
