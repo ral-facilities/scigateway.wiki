@@ -27,11 +27,11 @@ The article also highlights a table of the types of charts the libraries offer (
 
 There are a handful of libraries that are made for plotting with React. The selected candidates are among the most popular and widely reviewed:
 
-- [Nivo](https://nivo.rocks/components) - [GitHub](https://github.com/plouc/nivo)
-- Recharts ([http://recharts.org/](http://recharts.org/)) - [http://recharts.org/](http://recharts.org/)
-- react-vis ([https://github.com/uber/react-vis](https://github.com/uber/react-vis))
-- Victory - [https://formidable.com/open-source/victory/](https://formidable.com/open-source/victory/)
-- VX - [https://github.com/hshoff/vx](https://github.com/hshoff/vx)
+* [Nivo](https://nivo.rocks/components) - [GitHub](https://github.com/plouc/nivo)
+* Recharts ([http://recharts.org/](http://recharts.org/)) - [http://recharts.org/](http://recharts.org/)
+* react-vis ([https://github.com/uber/react-vis](https://github.com/uber/react-vis))
+* Victory - [https://formidable.com/open-source/victory/](https://formidable.com/open-source/victory/)
+* VX - [https://github.com/hshoff/vx](https://github.com/hshoff/vx)
 
 There are others that may be considered at a later point:
 
