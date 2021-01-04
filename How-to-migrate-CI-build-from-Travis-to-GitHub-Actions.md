@@ -48,7 +48,7 @@ jobs:
 8.	Navigate to the Actions tab of the GitHub repository to see the build. :heavy_check_mark: will be displayed if the build succeeded, or :x: if it failed.
 9.	Keep on making changes to the `.yml` file and pushing them until you are happy with the outcome.
 10.	 Once you are happy with everything, go back and change the `on` label so that it only contains the `pull_request` event type before making a pull request. This will ensure that the CI build is not triggered each time a commit is pushed but rather when a pull request is opened. The CI build will still be triggered when a commit is pushed to an opened pull request.
-<br>
+
 Useful resources:
 - [GitHub Actions Guides](https://docs.github.com/en/free-pro-team@latest/actions/guides)
 - [Caching Dependencies Examples](https://github.com/actions/cache/blob/main/examples.md)
