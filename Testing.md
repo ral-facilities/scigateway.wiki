@@ -162,6 +162,10 @@ Whilst writing e2e tests, it is recommended to use the interactive mode of Cypre
 yarn e2e:interactive
 ```
 
+There are a couple of things that you can do if you ever get a `Cypress failed to start` error message while running the above command:
+* Make sure that the cypress versions are correct in the `package.json` and `yarn.lock` files. If they are then telete the `node_modules` directory and run `yarn install`.
+* If the above does not fix the issue then clear the cypress cache by running `yarn cypress cache clear`. Note that you may also need to run `yarn cypress install`.
+
 You should then write tests using the `Cypress` test framework, if you are new to Cypress then the [Cypress docs](https://docs.cypress.io/guides/getting-started/writing-your-first-test.html) are a good start, but in general the process goes as follows:
 
 1. Create a new test spec in `cypress/integration` with the name format `test_name.spec.ts`
