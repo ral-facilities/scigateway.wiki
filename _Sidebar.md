@@ -18,6 +18,7 @@
   * [Styleguide](https://github.com/ral-facilities/scigateway/wiki/Styleguide)
   * Performance
   * [Logging](https://github.com/ral-facilities/scigateway/wiki/Logging)
+  * [Development Tips and Tricks](https://github.com/ral-facilities/scigateway/wiki/Development-Tips-and-Tricks)
 * Developing a plugin
   * [Creating a new plugin app](https://github.com/ral-facilities/scigateway/wiki/Creating-a-new-plugin-app)
   * [Adding code analysis to a plugin](https://github.com/ral-facilities/scigateway/wiki/Adding-code-analysis-to-a-plugin)
