@@ -12,3 +12,6 @@ Unlike when running the plugins standalone, some changes are needed to the confi
 * Set `"proxy": "http://scigateway-preprod.esc.rl.ac.uk:8000/"` in `scigateway/package.json`
 
 Once these changes are applied, logging in with the same credentials as pre-prod should populate the plugins with data.
+
+### Choosing the port when serving plugins
+The port used by running `yarn serve:build` is determined in `package.json` for each individual plugin, and by default is 5001 for each. This means when serving your 2nd plugin a random port will be chosen instead, which means configuring `scigateway/public/settings.json` to match each time you serve the plugin. This can be prevented by changing the port in `package.json` for each plugin (e.g. to 5002, 5003) so that they won't serve to the same port. Be aware that unlike `scigateway/public/settings.json`, `package.json` is a tracked file and so care should be taken when committing and checking out changes to it.
