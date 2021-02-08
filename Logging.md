@@ -1,4 +1,4 @@
-Logging in the DAaaS frontend is done using [`loglevel`](https://github.com/pimterry/loglevel). This allows for creating log messages with differing severity using the browser console.
+Logging in the SciGateway frontend is done using [`loglevel`](https://github.com/pimterry/loglevel). This allows for creating log messages with differing severity using the browser console.
 
 To use it, import it in your file
 
