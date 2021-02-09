@@ -6,7 +6,7 @@ Once you have this then you can run `create react app` to make a new app and pus
 
 To make a new react app with Typescript support run:
 ```
-yarn create react-app my-app --typescript
+yarn create react-app my-app --template typescript
 ```
 
 ## Modifying the app to be a plugin
