@@ -53,7 +53,9 @@ If you're setting up HTTPS on the server, you'd need to use this config instead.
 ```
 <VirtualHost *:80>
   ServerName http://scigateway-preprod.esc.rl.ac.uk
-  Redirect permanent / https://scigateway-preprod.esc.rl.ac.uk/
+  
+  RewriteEngine On
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
 </VirtualHost>
 
 <VirtualHost *:443>
@@ -61,6 +63,7 @@ If you're setting up HTTPS on the server, you'd need to use this config instead.
   SSLCertificateFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.crt
   SSLCertificateKeyFile /etc/pki/tls/private/scigateway-preprod.key
   SSLCertificateChainFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.ca-bundle.crt
+  Header always set Strict-Transport-Security "max-age=63072000"
 
   ServerName http://scigateway-preprod.esc.rl.ac.uk
 
@@ -86,6 +89,10 @@ If you're setting up HTTPS on the server, you'd need to use this config instead.
     RewriteRule ^ index.html [QSA,L]
   </Directory>
 </VirtualHost>
+
+SSLProtocol             all -SSLv3 -TLSv1 -TLSv1.1
+SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384
+SSLHonorCipherOrder     off
 ```
 
 Additionally, for security reasons we need to turn off the TRACE HTPP method - do so by adding the following line to `/etc/httpd/conf/httpd.conf`
