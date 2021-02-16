@@ -95,7 +95,7 @@ SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA25
 SSLHonorCipherOrder     off
 ```
 
-Note that the SSL config was generated using the following tool: https://ssl-config.mozilla.org/#server=apache&version=2.4.6&config=intermediate&openssl=1.0.2k-fips&guideline=5.6 - this is useful to double check the versions of apache/openssl etc. across different machines.
+Note that the SSL config was generated using the following tool: https://ssl-config.mozilla.org/#server=apache&version=2.4.6&config=intermediate&openssl=1.0.2k-fips&guideline=5.6 - this is useful to double check the versions of apache/openssl etc. across different machines. You might also need to comment out the lines in `/etc/httpd/conf.d/ssl.conf` that configure the `SSLProtocol` and `SSLCipherSuite` - but my experience is that these are overridden for us. You can test it's working by using nmap: e.g. `nmap --script ssl-enum-ciphers -p 443 scigateway-preprod.esc.rl.ac.uk` should only list TLSv1.2 and only a few ciphers vs than if our `SSLProtocol` and `SSLCipherSuite` lines are removed/commented out.
 
 Additionally, for security reasons we need to turn off the TRACE HTPP method - do so by adding the following line to `/etc/httpd/conf/httpd.conf`
 
