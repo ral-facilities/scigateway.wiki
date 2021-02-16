@@ -86,6 +86,30 @@ Listen 5001
 </VirtualHost>
 ```
 
+If using HTTPS, the following config should be used instead:
+
+```
+Listen 5001
+<VirtualHost *:5001>
+    SSLEngine On
+    SSLCertificateFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.crt
+    SSLCertificateKeyFile /etc/pki/tls/private/scigateway-preprod.key
+    SSLCertificateChainFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.ca-bundle.crt
+
+    DocumentRoot "/var/www/datagateway-dataview"
+    ServerName http://scigateway-preprod.esc.rl.ac.uk
+
+    <Directory /var/www/datagateway-dataview>
+        RewriteEngine off
+
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+```
+
 ```
 systemctl restart httpd
 ```
