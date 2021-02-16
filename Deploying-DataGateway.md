@@ -95,6 +95,7 @@ Listen 5001
     SSLCertificateFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.crt
     SSLCertificateKeyFile /etc/pki/tls/private/scigateway-preprod.key
     SSLCertificateChainFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.ca-bundle.crt
+    Header always set Strict-Transport-Security "max-age=63072000"
 
     DocumentRoot "/var/www/datagateway-dataview"
     ServerName http://scigateway-preprod.esc.rl.ac.uk
