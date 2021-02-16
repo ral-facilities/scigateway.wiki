@@ -88,6 +88,13 @@ If you're setting up HTTPS on the server, you'd need to use this config instead.
 </VirtualHost>
 ```
 
+Additionally, for security reasons we need to turn off the TRACE HTPP method - do so by adding the following line to `/etc/httpd/conf/httpd.conf`
+
+`/etc/httpd/conf/httpd.conf`
+```
+TraceEnable Off
+```
+
 ### 5. Start Apache
 
 ```
