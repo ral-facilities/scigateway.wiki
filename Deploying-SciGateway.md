@@ -95,6 +95,8 @@ SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA25
 SSLHonorCipherOrder     off
 ```
 
+Note that the SSL config was generated using the following tool: https://ssl-config.mozilla.org/#server=apache&version=2.4.6&config=intermediate&openssl=1.0.2k-fips&guideline=5.6 - this is useful to double check the versions of apache/openssl etc. across different machines.
+
 Additionally, for security reasons we need to turn off the TRACE HTPP method - do so by adding the following line to `/etc/httpd/conf/httpd.conf`
 
 `/etc/httpd/conf/httpd.conf`
@@ -107,6 +109,22 @@ TraceEnable Off
 ```
 systemctl start httpd
 ```
+
+### 6. Disable TCP timestamps
+
+This was flagged as part of a security scan, so will need to be done to any server exposed over HTTPS. You'll need to edit `/etc/sysctl.conf` and add the following line:
+
+`/etc/sysctl.conf`
+```
+net.ipv4.tcp_timestamps = 0
+```
+
+And then run
+
+```
+sysctl -p
+```
+
 
 ## Deploying SciGateway
 
