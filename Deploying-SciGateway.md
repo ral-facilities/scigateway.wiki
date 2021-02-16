@@ -46,7 +46,47 @@ iptables-save > /etc/sysconfig/iptables
 </VirtualHost>
 ```
 
-This sets up Apache on port 80, it forwards any requests to `/api` to port 8000 (this is where we'll host an auth server), and rewrites all paths back to `index.html` as long as they don't correspond to a real file or directory (this allows for client side routing)
+This sets up Apache on port 80, it forwards any requests to `/api` to port 8000 (this is where we'll host an auth server), and rewrites all paths back to `index.html` as long as they don't correspond to a real file or directory (this allows for client side routing).
+
+If you're setting up HTTPS on the server, you'd need to use this config instead. This sets up a redirect from HTTP to HTTPS and provides the SSL certificate and details.
+
+```
+<VirtualHost *:80>
+  ServerName http://scigateway-preprod.esc.rl.ac.uk
+  Redirect permanent / https://scigateway-preprod.esc.rl.ac.uk/
+</VirtualHost>
+
+<VirtualHost *:443>
+  SSLEngine On
+  SSLCertificateFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.crt
+  SSLCertificateKeyFile /etc/pki/tls/private/scigateway-preprod.key
+  SSLCertificateChainFile /etc/pki/tls/certs/scigateway-preprod_esc_rl_ac_uk.ca-bundle.crt
+
+  ServerName http://scigateway-preprod.esc.rl.ac.uk
+
+  <LocationMatch "^/api/(.*)">
+    ProxyPassMatch "http://scigateway-preprod.esc.rl.ac.uk:8000/$1"
+  </LocationMatch> 
+
+  <LocationMatch "^/datagateway-api/(.*)">
+    ProxyPassMatch "http://scigateway-preprod.esc.rl.ac.uk:5000/$1"
+  </LocationMatch>
+
+  <FilesMatch ".(json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  <Directory "/var/www/html">
+    RewriteEngine on
+    # Don't rewrite files or directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    # Rewrite everything else to index.html to allow html5 state links
+    RewriteRule ^ index.html [QSA,L]
+  </Directory>
+</VirtualHost>
+```
 
 ### 5. Start Apache
 
