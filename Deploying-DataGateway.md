@@ -45,6 +45,21 @@ systemctl start httpd
 
 Follow the instructions according to the [ICAT Manual](https://github.com/icatproject/icat.manual/tree/master/tutorials)
 
+### 8. Disable TCP timestamps
+
+This was flagged as part of a security scan, so will need to be done to any server exposed over HTTPS. You'll need to edit `/etc/sysctl.conf` and add the following line:
+
+`/etc/sysctl.conf`
+```
+net.ipv4.tcp_timestamps = 0
+```
+
+And then run
+
+```
+sysctl -p
+```
+
 ## Deploying datagateway-dataview
 
 On `scigateway-preprod.esc.rl.ac.uk`, the code for datagateway and datagateway-api is cloned and built by the ICAT `glassfish` user.
