@@ -183,26 +183,27 @@ yarn add --dev serve
 ```
 (the `--dev` argument saves the package as a development dependency)
 
-You can add a `serve:build` command to your `package.json` file under the `scripts` section:
+We need to ensure the `start` and `build` commands in `package.json` is called through craco in order for it to correctly run and build the plugin. You can add a `start`, `build` and `serve:build` command to your `package.json` file under the `scripts` section:
 
 `package.json`
 ```
 {
   ...
   "scripts": {
-    ...
+    "start": "craco start",
+    "build": "craco build",
     "serve:build": "yarn build & serve -l 5001 build",
   }
 }
 ```
 
-This command can be called by running the following on the command line
+You can now build the plugin and serve it through the command we added by running the following on the command line:
 
 ```
 yarn serve:build
 ```
 
-and it will build your plugin and then serve the build output folder on port 5001.
+You will see the served plugin (from the build output folder) running on port 5001.
 
 ### Making sure Material-UI styles don't clash
 
