@@ -1,6 +1,6 @@
 ## Creating a new plugin app
 
-The first step in creating a new plugin for the DAaaS frontend is to create a new Git repository. You will also need the same tooling as for the parent app specified [here](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment#required-tools)
+The first step in creating a new plugin for the SciGateway frontend is to create a new Git repository. You will also need the same tooling as for the parent app specified [here](https://github.com/ral-facilities/daaas-frontend/wiki/Setting-up-a-dev-environment#required-tools)
 
 Once you have this then you can run `create react app` to make a new app and push to your new repo.
 
@@ -57,7 +57,7 @@ The parent app runs [Single-SPA](https://single-spa.js.org/) and so expects cert
 
 If the plugin uses React then you can install `single-spa-react`:
 ```
-yarn add single-spa-react @types/single-spa-react
+yarn add single-spa-react@3.0.0 @types/single-spa-react@2.8.3
 ```
 and modify `index.tsx` to have the required hooks:
 ```
