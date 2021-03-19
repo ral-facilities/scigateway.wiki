@@ -32,7 +32,7 @@
 
 - Stories move to `In Review` once they are dev-complete and a pull request has been made. New code must remain on the feature branch until the pull request is approved.
 
-- Stories move to `Blocked` when the issue is unable to be completed due to ext.
+- Stories move to `Blocked` when the issue is unable to be completed due to external issues.
 
 - Stories move to `Done` once the pull request has been approved and merged back in to master, thus indicating the functionality described in the story has been added to the system. The story can be closed at this point.
 
