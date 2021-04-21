@@ -4,6 +4,7 @@ SciGateway is the parent React application for different micro-front ends with m
 
 The relevant Github repositories are:
 - SciGateway - parent application: https://github.com/ral-facilities/scigateway
+- SciGateway Ansible Playbooks: https://github.com/ral-facilities/scigateway-ansible/
 - Demo Plugin: https://github.com/ral-facilities/daaas-frontend-demo-plugin
 - DataGateway User Stories: https://github.com/ral-facilities/datagateway-userstories
 - DataGateway plugins: https://github.com/ral-facilities/datagateway
