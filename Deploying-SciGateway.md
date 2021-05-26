@@ -134,7 +134,13 @@ On `scigateway-preprod.esc.rl.ac.uk`, the SciGateway repository is cloned and bu
 
 Run `yarn install` to install dependencies and ensure your settings files are correct (e.g. `public/settings.json` exists and is configured correctly, check your strings file (default is `public/res/default.json`))
 
-### 2. Build SciGateway
+### 2. ***OPTIONAL***: Set a custom homepage
+
+SciGateway has its own default homepage located at the web root `/`. An optional setting, `"homepageUrl"` in `public/settings.json` can be used to override this default homepage and set any registered route as the homepage. For example, datagateway-dataview includes the DataGateway-specific homepage, which is a registered route in datagateway-dataview-settings.json with the link "/datagateway". Therefore, to set this as the replacement SciGateway homepage, add the following to `public/settings.json`:
+
+`"homepageUrl": "/datagateway"`
+
+### 3. Build SciGateway
 
 ```
 yarn build
@@ -142,7 +148,7 @@ yarn build
 
 This will build SciGateway in production mode. This will minimise the JavaScript and perform other performance improvements.
 
-### 3. Copy build contents to Apache web root
+### 4. Copy build contents to Apache web root
 
 ```
 cp -r build/* /var/www/html/
