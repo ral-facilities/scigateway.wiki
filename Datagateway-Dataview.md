@@ -133,3 +133,24 @@ Within the these entity entries, there are specific properties that can be provi
 		* The likelihood of having this setting in place is rare, but it is useful if you want to deliver multiple custom views across various tables in datagateway.
 
 The final example, shown for the `parentEntity` property, is the default setting that is found for the breadcrumbs component in the `datagateway-dataview-settings.json` file.
+
+## DataGateway Homepage
+
+The DataGateway homepage is stored in datagateway-common but inherited and displayed by datagateway-dataview. It encompasses a separate registered route as described in `datagateway-dataview-settings-example.json` and is entirely optional as a route. It can be found in `datagateway-dataview-settings-example.json` as 
+
+```
+{
+  "section": "Homepage",
+  "link": "/datagateway",
+  "displayName": "DataGateway",
+  "order": 0
+},
+```
+
+To set it as the SciGateway homepage, leave the homepage route as it is in `datagateway-dataview-settings.json` and add
+
+```
+"homepageUrl": "/datagateway"
+```
+
+to SciGateway's public/settings.json. Alternatively, to not use it, remove it as a registered route in `datagateway-dataview-settings.json` so that it doesn't appear in the navigation drawer on SciGateway. Make sure that the new routes array starts from `0` in the `order` field.
