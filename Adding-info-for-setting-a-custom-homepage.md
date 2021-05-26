@@ -138,7 +138,9 @@ Run `yarn install` to install dependencies and ensure your settings files are co
 
 SciGateway has its own default homepage located at the web root `/`. An optional setting, `"homepageUrl"` in `public/settings.json` can be used to override this default homepage and set any registered route as the homepage. For example, datagateway-dataview includes the DataGateway-specific homepage, which is a registered route in datagateway-dataview-settings.json with the link "/datagateway". Therefore, to set this as the replacement SciGateway homepage, add the following to `public/settings.json`:
 
-`"homepageUrl": "/datagateway"`
+```
+"homepageUrl": "/datagateway"
+```
 
 ### 3. Build SciGateway
 
