@@ -1,7 +1,7 @@
 ## Required Tools
 To develop the Scigateway you will need the following tools:
-- Node.js (https://nodejs.org/en/) - (LTS version at the time of writing is 10.15.3)
-- NPM (comes with the node.js installation - 6.4.1 bundled with node 10.15.3)
+- Node.js (https://nodejs.org/en/) - (LTS version at the time of writing is 14.17.5)
+- NPM (comes with the node.js installation - 6.14.14 bundled with node 14.17.5)
 - An IDE for developing with JavaScript (VS Code is a good cross-platform suggestion)
 - [Yarn](https://yarnpkg.com/lang/en/docs/install/)
 
