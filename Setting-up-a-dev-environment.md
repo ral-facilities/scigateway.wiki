@@ -55,7 +55,7 @@ Feel free to add any other learning resources you find useful to this section.
 
 ### Setting up parent app
 
-First of all you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
+First of all, you will need to clone the code in this repository either using a Git client (e.g. GitKraken) or on the command line
 ```
 git clone https://github.com/ral-facilities/scigateway.git
 ```
@@ -85,13 +85,13 @@ You can use `settings.example.json` in the `public` folder or the minimal exampl
    ],
    "help-tour-steps": [],
    "ui-strings": "/res/default.json",
-   "auth-provider": "jwt"
+   "auth-provider": "jwt",
 }
 ```
 
 If you want to use your own settings file then use `settings.example.json` as an example - the important part is to make sure the plugin section points to each of the plugins with a few restrictions:
 - the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`). See an example [here](https://github.com/ral-facilities/daaas-frontend-demo-plugin/blob/master/webpack.config.extend.js).
-- the src is either a relative path from the `public` folder (e.g. `/plugins/plugin1`) or more likely a url (e.g. `http://localhost:5002/main.js`). If using the micro-frontend-tools above then each url will be localhost on the port specified in the settings for the tool.
+- the src is either a relative path from the `public` folder (e.g. `/plugins/plugin1`) or more likely a URL (e.g. `http://localhost:5002/main.js`). If using the micro-frontend-tools above then each URL will be localhost on the port specified in the settings for the tool.
 - you can independently enable/disable plugins using the `enable` boolean
 - location currently has to be `main` but does nothing.
 
@@ -107,7 +107,7 @@ There are also other sections:
 ### Starting the site
 The site can then be started in development mode using
 ```
-npm start
+yarn start
 ```
 
 ## Starting plugin development
