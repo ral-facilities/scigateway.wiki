@@ -1,5 +1,3 @@
-# DataGateway Accessability
-
 ## About WCAG
 DataGateway aims to meet [WCAG 2.1](https://www.w3.org/TR/WCAG21/), the guidelines for web accessibility. 2.1 was published June 2018, with 2.2 scheduled to be released at some point in 2021 [(WCAG, 2021)](https://www.w3.org/WAI/standards-guidelines/wcag/).
 
