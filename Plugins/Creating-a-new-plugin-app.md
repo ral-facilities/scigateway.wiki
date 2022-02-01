@@ -90,19 +90,6 @@ const render = (): void => {
   }
 };
 
-window.addEventListener('single-spa:routing-event', () => {
-  // attempt to re-render the plugin if the route has changed
-  render();
-});
-
-document.addEventListener('scigateway', e => {
-  // attempt to re-render the plugin if scigateway tells us to
-  const action = (e as CustomEvent).detail;
-  if (action.type === 'scigateway:api:plugin_rerender') {
-    render();
-  }
-});
-
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Single-SPA bootstrap methods have no idea what type of inputs may be
 // pushed down from the parent app
@@ -142,11 +129,33 @@ public componentDidCatch(error: Error | null): void {
 
 To read more about this see [React Error Boundaries](https://reactjs.org/docs/error-boundaries.html)
 
+You will also want to ensure that your root component (`App`) listens for plugin rerender requests from SciGateway. Add the following code to your `App `class
+
+```
+handler(e: Event): void {
+  // attempt to re-render the plugin if we get told to
+  const action = (e as CustomEvent).detail;
+  if (action.type === RequestPluginRerenderType) {
+    this.forceUpdate();
+  }
+}
+
+public componentDidMount(): void {
+  document.addEventListener(MicroFrontendId, this.handler);
+}
+
+public componentWillUnmount(): void {
+  document.removeEventListener(MicroFrontendId, this.handler);
+}
+```
+
+You will also need to bind `this` to the `handler` function in `App`'s constructor: `this.handler = this.handler.bind(this);`
+
 ### Loading your plugin in the parent application
 
 The parent application should now be able to load your plugin, but it currently won't link to it in the sidebar. To get it to do this, you need to send a message to the parent telling it to do so.
 
-In `index.tsx`, place the following code: (replacing capitalised values with your own settings)
+In `index.tsx`, place the following code: (replacing capitalised values with your own settings). This code needs to be ran in `index.tsx` in order for SciGateway to be able to load the plugin correctly, as `index.tsx` is ran first when SciGateway loads the plugin's code, and SciGateway needs to know what route(s) to load your plugin on before it can mount your root component.
 
 ```
 document.dispatchEvent(
