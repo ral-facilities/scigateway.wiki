@@ -39,3 +39,5 @@
   * [`datagateway-download`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Download)
 * Continuous Integration
   * [How to migrate CI build from Travis to GitHub Actions](https://github.com/ral-facilities/scigateway/wiki/How-to-migrate-CI-build-from-Travis-to-GitHub-Actions)
+* UX
+  * [Icons](https://github.com/ral-facilities/scigateway/wiki/icons)
