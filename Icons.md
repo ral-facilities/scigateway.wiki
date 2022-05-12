@@ -22,4 +22,8 @@ Reduced icons
 
 ![image](https://user-images.githubusercontent.com/56403718/168042623-f5e0ad8a-6768-4269-83f8-7865c4f60c3d.png)
 
+Icons with hierarchy (light icon colour to lessen importance + heavier font weight for the text to make it stand out)
+
+![image](https://user-images.githubusercontent.com/56403718/168055707-60ac3fad-71be-4f50-b329-dac6e635d9ef.png)
+
 
