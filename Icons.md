@@ -16,10 +16,10 @@ For example feedback could be gathered on whether the mental load is better with
 
 Icons
 
-![image](https://user-images.githubusercontent.com/56403718/168042377-30b82bc2-40ec-4ca1-90ac-79cb88a42e67.png)
+![image](https://user-images.githubusercontent.com/56403718/168042704-84791287-25ed-41aa-9ad2-da9a1b25d76a.png)
 
 Reduced icons
 
-![image](https://user-images.githubusercontent.com/56403718/168042462-2675d386-02d6-492b-86a4-278d28470855.png)
+![image](https://user-images.githubusercontent.com/56403718/168042623-f5e0ad8a-6768-4269-83f8-7865c4f60c3d.png)
 
 
