@@ -41,3 +41,4 @@
   * [How to migrate CI build from Travis to GitHub Actions](https://github.com/ral-facilities/scigateway/wiki/How-to-migrate-CI-build-from-Travis-to-GitHub-Actions)
 * UX
   * [Icons](https://github.com/ral-facilities/scigateway/wiki/icons)
+  * [Dialogs](https://github.com/ral-facilities/scigateway/wiki/Dialogs)
