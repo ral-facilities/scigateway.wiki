@@ -12,17 +12,17 @@ In the short term an alternative option will be selected and feedback gained fro
 
 Looking at the bigger picture it raises a question as to whether using icons alongside text hinders or aids users in understanding what is trying to be conveyed within a component. For example there is the potential for icons to increase the mental load for a user if there is not an obvious connection to the icon and text. The quantity, repetition and presentation (is there a hierarchical difference when presented?) of icons could also be a distraction from focusing on more important features offered to users.
 
-For example feedback could be gathered on whether the mental load is better with or without icons (open images in a new tab):
+For example feedback could be gathered on whether the mental load is better with or without icons _(open images in a new tab)_:
 
-Icons
+**Icons**
 
 ![image](https://user-images.githubusercontent.com/56403718/168042704-84791287-25ed-41aa-9ad2-da9a1b25d76a.png)
 
-Reduced icons
+**Reduced icons**
 
 ![image](https://user-images.githubusercontent.com/56403718/168042623-f5e0ad8a-6768-4269-83f8-7865c4f60c3d.png)
 
-Icons with hierarchy (light icon colour to lessen importance + heavier font weight for the text to make it stand out)
+**Icons with hierarchy** (light icon colour to lessen importance + heavier font weight for the text to make it stand out)
 
 ![image](https://user-images.githubusercontent.com/56403718/168055707-60ac3fad-71be-4f50-b329-dac6e635d9ef.png)
 
