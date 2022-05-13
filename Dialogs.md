@@ -1,3 +1,5 @@
+A dialog is an overlay that requires the user to interact with it and designed to elicit a response from the user. Dialogs inform users about critical information, require users to make decisions, or involve multiple tasks. Dialogs are used to direct the user’s attention to a specific task, without taking them away from the context of the current screen.
+
 ### Rules
 
 * Avoid dialogs launching dialogs: Dialogs should avoid launching additional dialogs, as they add visual complexity
