@@ -42,3 +42,5 @@
 * UX
   * [Icons](https://github.com/ral-facilities/scigateway/wiki/icons)
   * [Dialogs](https://github.com/ral-facilities/scigateway/wiki/Dialogs)
+* Feedback
+  * [Data tables](https://github.com/ral-facilities/scigateway/wiki/Data-tables)*
