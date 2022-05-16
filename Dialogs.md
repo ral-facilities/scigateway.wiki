@@ -8,4 +8,5 @@ A dialog is an overlay that requires the user to interact with it and designed t
 * **Content should be kept to a minimum** - keep it clean and simple. Content in a dialog should also never appear partially on screen and not contain scrollable content
 
 **References**
+
 [5 Essential UX Rules for Dialog Design](https://uxplanet.org/5-essential-ux-rules-for-dialog-design-4de258c22116)
