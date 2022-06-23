@@ -33,6 +33,8 @@
   * [Deploying SciGateway](https://github.com/ral-facilities/scigateway/wiki/Deploying-SciGateway)
   * Deploying plugins
     * [Deploying Datagateway](https://github.com/ral-facilities/scigateway/wiki/Deploying-Datagateway)
+* Releasing
+  * [Release process](https://github.com/ral-facilities/scigateway/wiki/Release-process)
 * Plugins
   * [`datagateway-dataview`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Dataview)
   * [`datagateway-search`](https://github.com/ral-facilities/scigateway/wiki/Datagateway-Search)
