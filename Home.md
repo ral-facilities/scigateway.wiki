@@ -12,7 +12,7 @@ The relevant Github repositories are:
 
 The figure below shows the relationships between these repositories:
 
-![SciGateway Repositories](https://github.com/ral-facilities/datagateway-userstories/blob/master/img/SciGateway-architecture-v2.jpg)
+![SciGateway Repositories](https://github.com/ral-facilities/datagateway-userstories/blob/master/img/SciGateway-architecture-v3.jpg)
 
 The figure below goes into more detail on the relationship between DataGateway and the rest of the ICAT stack:
 
