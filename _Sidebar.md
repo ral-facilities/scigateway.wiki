@@ -9,6 +9,7 @@
   * [Table library comparison](https://github.com/ral-facilities/scigateway/wiki/Table-library-comparison)
   * [Plotting Library Comparison](https://github.com/ral-facilities/scigateway/wiki/Plotting-Library-Comparison)
   * [DataGateway Accessibility](https://github.com/ral-facilities/scigateway/wiki/DataGateway-Accessability)
+  * [Files preview](https://github.com/ral-facilities/scigateway/wiki/DataGateway-Accessability)
 
 * Dev environment
   * [Setting up a dev environment](https://github.com/ral-facilities/scigateway/wiki/Setting-up-a-dev-environment)
