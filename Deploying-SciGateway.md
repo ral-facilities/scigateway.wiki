@@ -104,10 +104,11 @@ Additionally, for security reasons we need to turn off the TRACE HTPP method - d
 TraceEnable Off
 ```
 
-### 5. Start Apache
+### 5. Start Apache (and then ensure it starts on boot)
 
 ```
 systemctl start httpd
+systemctl enable httpd
 ```
 
 ### 6. Disable TCP timestamps
