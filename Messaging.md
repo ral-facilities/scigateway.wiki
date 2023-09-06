@@ -5,6 +5,7 @@ In order for plugins to be able to communicate to the parent app and other plugi
 ## Messages that will be sent by parent app to plugins
 
 - `scigateway:api:plugin_rerender`: the parent app requests that the plugin rerender itself e.g. the sidebar has been opened/closed and so the plugin needs to recalculate
+- `scigateway:api:send_themeoptions`: the parent app is sending the theme object (which can be passed to a MUI theme provider). This message is sent when a plugin registers a route (normally as part of the initial loading process) or when the user modifies either their dark mode or contrast mode preference. As mentioned, this theme object is a MUI theme and can be passed to a theme provider, but if you aren't using MUI - you can access the dark mode preference via `theme.palette.mode` (`dark` if darkmode and `light` otherwise) and the contrast preference via `theme.colours.type` (`contrast` if high contrast and `default` otherwise).
 
 ## Messages that plugins can send to the parent app
 
