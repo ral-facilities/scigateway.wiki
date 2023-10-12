@@ -90,7 +90,7 @@ You can use `settings.example.json` in the `public` folder or the minimal exampl
 ```
 
 If you want to use your own settings file then use `settings.example.json` as an example - the important part is to make sure the plugin section points to each of the plugins with a few restrictions:
-- the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`). See an example [here](https://github.com/ral-facilities/daaas-frontend-demo-plugin/blob/master/webpack.config.extend.js).
+- the name must be the name the plugin has been built with (i.e. what was the value of `webpackConfig.output.library`). See an example [here](https://github.com/ral-facilities/scigateway-demo-plugin/blob/main/craco.config.js#L10).
 - the src is either a relative path from the `public` folder (e.g. `/plugins/plugin1`) or more likely a URL (e.g. `http://localhost:5002/main.js`). If using the micro-frontend-tools above then each URL will be localhost on the port specified in the settings for the tool.
 - you can independently enable/disable plugins using the `enable` boolean
 - location currently has to be `main` but does nothing.
