@@ -32,6 +32,7 @@
   * [Analytics](https://github.com/ral-facilities/scigateway/wiki/Analytics)
 * Deployment
   * [Deploying SciGateway](https://github.com/ral-facilities/scigateway/wiki/Deploying-SciGateway)
+  * [SciGateway Settings](https://github.com/ral-facilities/scigateway/wiki/SciGateway-settings)
   * Deploying plugins
     * [Deploying Datagateway](https://github.com/ral-facilities/scigateway/wiki/Deploying-Datagateway)
 * Releasing
