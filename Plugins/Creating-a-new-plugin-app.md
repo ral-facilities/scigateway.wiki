@@ -78,7 +78,7 @@ function domElementGetter(): HTMLElement {
 const reactLifecycles = singleSpaReact({
   React,
   ReactDOM,
-  rootComponent: App,
+  rootComponent: () => document.getElementById('demo_plugin') ? <App /> : null,
   domElementGetter,
 });
 
