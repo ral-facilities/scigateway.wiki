@@ -65,3 +65,5 @@ git pull
 git merge main
 git push
 ```
+
+On DataGateway - remember to run `yarn install` before finishing the merge - as the lockfile will need to change with the updated `datagateway-common` version
