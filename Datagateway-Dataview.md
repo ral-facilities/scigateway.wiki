@@ -81,20 +81,34 @@ The breadcrumb trail is created via the entities that are available in the curre
 
 The default breadcrumb display entry is from the queried `TITLE` attribute in the return data from the API. This is `NAME` for investigation entities by default. The component provides an option to customise what fields should be returned from the API by specifying settings which override the default ones.
 
-These settings need to be specified in the `datagateway-dataview-settings.json` file under the key of `breadcrumbs`. Inside the `breadcrumbs` object within the JSON file, objects entries which correspond to their entity names can be provided to override those queries in the breadcrumbs component. As an example, an entry of "investigation" can be specified to override every instance the "investigation" entity is queried with the API (before generating the breadcrumb trail).
+These settings need to be specified in the `datagateway-dataview-settings.json` file under the key of `breadcrumbs`. Inside the `breadcrumbs` array within the JSON file, objects entries which correspond to their entity names can be provided to override those queries in the breadcrumbs component. As an example, an `matchEntity` of "investigation" can be specified to override every instance the "investigation" entity is queried with the API (before generating the breadcrumb trail).
 
 Within the these entity entries, there are specific properties that can be provided to specify what information to query from the API. These properties are:
 
-* `replaceEntityField` (mandatory):
-	* Specify the attribute from the API query to return i.e. `TITLE`, `NAME`, `VISIT_ID` etc.
-	* E.g. To display value of `NAME` in the breadcrumb trail for instance of "investigation":
+* `matchEntity` (mandatory):
+	* Specify the entity to replace - this is what is in the URL so e.g. /browse/**instrument**
+	* E.g. To configure the breadcrumb for "investigation":
 		```json
 		...
-		"breadcrumbs": {
-			"investigation": {
-				"replaceEntityField": "NAME"
+		"breadcrumbs": [
+			{    
+                            "matchEntity": "investigation"
 			}
-		}
+		]
+		... 
+	* This is mandatory for an entity instance under `breadcrumbs` and will not render without it.
+
+* `replaceEntityField` (mandatory):
+	* Specify the attribute from the API query to return i.e. `title`, `name`, `visitId` etc.
+	* E.g. To display value of `name` in the breadcrumb trail for instance of "investigation":
+		```json
+		...
+                "breadcrumbs": [
+			{    
+                            "matchEntity": "investigation",
+                            "replaceEntityField": "name"
+			}
+		]
 		... 
 	* This is mandatory for an entity instance under `breadcrumbs` and will not render without it.
 
@@ -103,36 +117,55 @@ Within the these entity entries, there are specific properties that can be provi
 	* E.g. the "proposal" entity may not have an API endpoint, but the same information can be provided by "investigation" entity, so we can request every instance of "proposal" in the path to query for "investigation". The `replaceEntityField` property must also be specified:
 		```json
 		...
-		"breadcrumbs": {
-			"proposal": {
-				"replaceEntityField": "TITLE",
-				"replaceEntity": "investigation"
+                "breadcrumbs": [
+			{    
+                            "matchEntity": "proposal",
+                            "replaceEntityField": "TITLE",
+		            "replaceEntity": "investigation"
 			}
-		}
+		]
 		...
 		```
 
 * `parentEntity` (optional):
 	* This property works as a conditional setting within the breadcrumb component and will only be in effect when the entity that is referenced by this property is present in the path of the page.
-	* E.g. If you want instances of "investigation" in the breadcrumb trail to show the `VISIT_ID` data returned from the API. Using the previous example:
+	* E.g. If you want instances of "investigation" in the breadcrumb trail to show the `visitId` data returned from the API. Using the previous example:
 		```json
 		...
-		"breadcrumbs": {
-			"proposal": {
-				"replaceEntityField": "TITLE",
-				"replaceEntity": "investigation"
+                "breadcrumbs": [
+			{    
+                            "matchEntity": "proposal",
+                            "replaceEntityField": "title",
+		            "replaceEntity": "investigation"
 			},
-			"investigation": {
-				"replaceEntityField": "VISIT_ID",
-				"parentEntity": "proposal"
+                        {    
+                            "matchEntity": "investigation",
+                            "replaceEntityField": "visitId",
+			    "parentEntity": "proposal"
 			}
-		}
+		]
 		...
 		```
-		* **Explanation**: Like in the previous example, any instance of "proposal" in the path will be queried as the "investigation" entity and will return the `TITLE` data from the API. When an "investigation" is encountered in the path it will only query the API to fetch `VISIT_ID` if "proposal" is in the path as well, otherwise it will default to querying the `NAME` attribute.
+		* **Explanation**: Like in the previous example, any instance of "proposal" in the path will be queried as the "investigation" entity and will return the `title` data from the API. When an "investigation" is encountered in the path it will only query the API to fetch `visitId` if "proposal" is in the path as well, otherwise it will default to querying the `name` attribute.
 		* The likelihood of having this setting in place is rare, but it is useful if you want to deliver multiple custom views across various tables in datagateway.
 
-The final example, shown for the `parentEntity` property, is the default setting that is found for the breadcrumbs component in the `datagateway-dataview-settings.json` file.
+* `replaceEntityQueryField` (optional):
+	* In the event, the API request needs to be modified to do a comparison on a different field to normal (normal comparison is based on entity ID).
+	* E.g. If you want instances of "proposal" in the breadcrumb trail to be matched based on the `name` they provide in the url:
+		```json
+		...
+                "breadcrumbs": [
+			{    
+                            "matchEntity": "proposal",
+                            "replaceEntityField": "title",
+		            "replaceEntity": "investigation",
+                            "replaceEntityQueryField": "name"
+			},
+		]
+		...
+		```
+
+The default setting that is found for the breadcrumbs component in the `datagateway-dataview-settings.example.json` file is necessary for both the DLS views to work as well as for the ISIS data publications view to work.
 
 ## DataGateway Homepage
 
