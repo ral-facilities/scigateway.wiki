@@ -18,15 +18,11 @@ On this branch, we need to update the version numbers and update the changelog. 
 
 To update the version numbers, you can run the following command to bump the version number in `package.json`
 
-`yarn version --no-git-tag-version --new-version X.Y.Z`
+`yarn version X.Y.Z`
 
-If you're bumping it in DataGateway, then you need to run a command that is monorepo aware. Currently, you can use the following command:
+If you're bumping it in DataGateway, then you need ensure you run this command in each of the packages.
 
-`lerna version --no-push --no-git-tag-version --force-publish X.Y.Z`
-
-This command sorts out the fact that the `datagateway-common` version imported by the other plugins also needs to be bumped.
-
-### Updating changelog
+### Updating changelog (old)
 
 We use a tool called [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator) to generate the changelog. This is a Ruby tool, and the easiest way I found to set this up was to use [RVM](http://rvm.io/rvm/install) and if you're on windows the easiest way to do this is via WSL. Either way, I hope to automate the changelog generation soon anyway, but this is still useful. So install `github_changelog_generator` according to it's docs. Then you just need to run the following command:
 
@@ -35,6 +31,12 @@ We use a tool called [github_changelog_generator](https://github.com/github-chan
 Obviously, replace `scigateway` with whichever repo you're releasing, as well as replacing `YOUR_TOKEN` with a Github personal access token (`github_changelog_generator` has instructions on how to do this)
 
 You may need to go through and check that all the relevant PRs have been tagged with the appropriate labels (`enhancement`, `bug`, `security` etc) to ensure they're put in the correct sections in the generated changelog.
+
+### Update changelog (new)
+
+Go to the GitHub releases page, and go to the `snapshot-develop` release. This tag should match the code you're about to release, so you can use GitHub's "Generate Release Notes" feature to create the changelog. Press this button, then copy the generated log into the CHANGELOG.
+
+Ensure however to replace any reference to the `snapshot-develop` tag with actual tag (`vX.Y.Z`). Also, give a nice title by copying the header from the previous release
 
 ### Commit your changes & create a PR
 
