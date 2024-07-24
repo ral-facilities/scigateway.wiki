@@ -57,7 +57,7 @@ git push origin --tags
 
 This should tag the `main` branch with the latest commit (which is the merge from your release branch into `main`) and push that tag back to Github.
 
-Github Actions should now automatically create your release and attach the built versions to it. Currently, the first run fails so you'll need to manually rerun it.
+Github Actions should now automatically create your release and attach the built versions to it as well as creating release notes.
 
 Finally, `develop` is missing the commits from `main` so we need to merge them back in. This step is important for future releases as the changelog generator works off of tags, and so the commit that is tagged needs to be on `develop`. `develop` also just needs the version number and changelog changes as well!
 
@@ -67,5 +67,7 @@ git pull
 git merge main
 git push
 ```
+
+You may need to disable branch protection rules to be able to do the above. You can alternatively do this via a PR which obeys the branch protection rules.
 
 On DataGateway - remember to run `yarn install` before finishing the merge - as the lockfile will need to change with the updated `datagateway-common` version
