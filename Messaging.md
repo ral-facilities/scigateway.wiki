@@ -30,6 +30,7 @@ In order for plugins to be able to communicate to the parent app and other plugi
   } 
   ```
 - `scigateway:api:invalidate_token`: used to invalidate the session token of the parent app. This will consequently redirect the user to the login page to refresh their tokens
+- `scigateway:api:reset_plugin_scroll)`: used to request that the container that the plugin is loaded into in SciGateway has it's scroll reset to 0,0
 ## Implementing messaging
 
 ### Sending messaging
