@@ -20,19 +20,13 @@ To update the version numbers, you can run the following command to bump the ver
 
 `yarn version X.Y.Z`
 
-If you're bumping it in DataGateway, then you need ensure you run this command in each of the packages.
+If you're bumping it in DataGateway, then you need ensure you run this command in each of the packages, or run the command:
 
-### Updating changelog (old)
+`yarn workspaces foreach --all version X.Y.Z`
 
-We use a tool called [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator) to generate the changelog. This is a Ruby tool, and the easiest way I found to set this up was to use [RVM](http://rvm.io/rvm/install) and if you're on windows the easiest way to do this is via WSL. Either way, I hope to automate the changelog generation soon anyway, but this is still useful. So install `github_changelog_generator` according to it's docs. Then you just need to run the following command:
+You can also specify `patch`, `minor` or `major` and yarn should bump it to the next correct version number automatically.
 
-`github_changelog_generator -u "ral-facilities" -p "scigateway" --token="YOUR_TOKEN" --base CHANGELOG-BASE.md --exclude-tags snapshot,snapshot-develop --future-release vX.Y.Z --since-tag v1.0.0`
-
-Obviously, replace `scigateway` with whichever repo you're releasing, as well as replacing `YOUR_TOKEN` with a Github personal access token (`github_changelog_generator` has instructions on how to do this)
-
-You may need to go through and check that all the relevant PRs have been tagged with the appropriate labels (`enhancement`, `bug`, `security` etc) to ensure they're put in the correct sections in the generated changelog.
-
-### Update changelog (new)
+### Update changelog
 
 Go to the GitHub releases page, and go to the `snapshot-develop` release. This tag should match the code you're about to release, so you can use GitHub's "Generate Release Notes" feature to create the changelog. Press this button, then copy the generated log into the CHANGELOG.
 
